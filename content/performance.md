@@ -9,8 +9,38 @@ not complete game FPS or a cross-platform ranking.
 Eleven ordinary Ink numerical functions pass 38,788 algorithm cases across
 reference, generated Rust, JavaScript and Wasm. The finite corpora include
 exceptional values and do not establish universal accuracy or speed. Some
-original native results differ, so these functions have not replaced the game
-camera maths. CPU fallback does not count as GPU execution.
+original native results differ. The current camera candidate uses a separately
+checked canonical byte-domain lens curve; the shipped game host is unchanged.
+CPU fallback does not count as GPU execution.
+
+The scalar lens comparison observes 8.40 ns → 5.79 ns on the application FOV
+range 70–105, but 5.93 ns → 10.02 ns on all 256 byte values. The wider domain
+regresses. These paired release/ThinLTO measurements exclude setup and do not
+establish a whole-camera/game improvement or profitable automatic selection.
+Both domains and the raw pairs are retained in the local development report.
+
+## Record construction in the compiler frontend
+
+A published frontend change constructs record-update projections once rather
+than revisiting generated bases. On macOS ARM64 with Rust 1.100.0 release builds,
+one warmup and five alternating pairs observe these complete frontend intervals:
+
+| Functions | Before median ms | After median ms | Change |
+| --- | ---: | ---: | ---: |
+| 700 | 94.929 | 76.837 | −19.1% |
+| 1,400 | 192.924 | 159.095 | −17.5% |
+
+Parsing, bounded elaboration, checking and serialization are timed; Cargo,
+fetching, source reads and roundtrip checks are excluded. Existing core images
+remain byte-identical. The complete 2,000-function control still checks; the
+2,100-function case changes from a budget rejection to a checked program under
+the same 200,000-step limit. Rejection time is not a completed-compilation timing.
+This does not establish game FPS or separate lexer/parser/checker phase costs.
+[Exact paired data](https://github.com/siliconjungle/ink-lang/blob/e57dcd808692faf7ce8df52849b29be243129b81/bench/record-construction/macos-arm64.json)
+and [reproduction inputs and method](https://github.com/siliconjungle/ink-lang/tree/e57dcd808692faf7ce8df52849b29be243129b81/bench/record-construction)
+retain all observations and scope. Full compiler CI remains open because the
+browser composed-512 GPU job crashes during shader preparation; local core and
+compiler checks do not replace that gate.
 
 ## Read the comparisons
 

@@ -24,7 +24,8 @@ learning/rendering loops and complete web/macOS/Windows acceptance remain in sco
 | Game renderer | Typed Ink source; 165 frozen native images match | Complete browser scenes/lifecycle and strict performance |
 | Browser candidate | One complete 448×252 entrance matches native WebGL2 output exactly | Split graph exact matches: native 133/166, WebGPU 28/166, WebGL2 11/166; full matrix open |
 | Application protocol | Generated native/browser fixture hosts; exact fixture state/pixels; explicit JS or Wasm CPU | Complete effects, timing, recovery and actual game/Studio migration |
-| Game CPU policy | Flow, menus, controls, Book/progression and several camera components compared independently | Animated camera, frame assembly, save codecs and integrated game loop |
+| Game CPU policy | Flow, menus, controls and Book/progression; source-owned level selection across all 917 valid selectors; bounded combined simulation/camera transactions | Complete application flow, input/effects, save codecs and integrated game loop |
+| Camera and lens | All 440 retained release-native pose samples and 213 complete frame histories / 378 updates match across reference/native/JS/Wasm, with 165 cross-host restores | Full application/target pixel and performance acceptance; no universal native-libm equivalence |
 | Numerical libraries | Eleven Ink functions; 38,788 cases agree across reference/native/JS/Wasm | Native platform differences; no game adoption or universal accuracy proof |
 | Studio rendering | Main splat/contour/palette shaders authored in Ink; selected native/browser comparisons | Full application, resources/lifecycle, game consumption and performance |
 
@@ -34,11 +35,11 @@ fallback is not GPU execution evidence.
 
 ## Remaining tasks
 
-The local generated ledger `coverage/TASKS.md` has 31 completed tasks out of 46,
+The local generated ledger `coverage/TASKS.md` has 32 completed tasks out of 47,
 with no stale receipts at this review. Different task sizes make that unsuitable
 as a completion percentage. Its 15 open tasks are:
 
-1. Finish the one-source game, animated camera, frame assembly and game loop.
+1. Finish the one-source game/application loop around the verified camera and frame components.
 2. Finish common effects, input, audio, storage and recovery.
 3. Finish Ink Studio in these libraries and integrate its output with the game.
 4. Close the complete browser scene/lifecycle matrix.
@@ -54,6 +55,11 @@ as a completion percentage. Its 15 open tasks are:
 14. Complete required macOS/Windows install, lifecycle and performance matrices.
 15. Finish independent packages, pins/locks, core receipt, CI and publication.
 
+The newly checked task is bounded camera/lens/scene source conformance; the
+overall game/application task stays open. Specific shared-host gaps include
+gamepad/device events, recorded clock/entropy inputs, source-selected render
+graphs and complete mode/Book/control/defeat presentation packing.
+
 macOS arm64 Metal and selected Chrome GPU paths have component evidence.
 macOS x64, Windows Direct3D/Vulkan and required Safari/Firefox paths do not have
 complete end-to-end acceptance. Native iOS, Android and Linux delivery are not
@@ -67,6 +73,12 @@ rounds for the integer-grid candidate include entrance p50 +0.66% and p95 +4.05%
 This is one-host shader isolation, not complete game FPS. The candidate remains
 unadopted. Preserve losing measurements and the original baseline.
 
+The canonical lens curve has a separate scalar measurement: 8.40 ns → 5.79 ns
+over the application's FOV range 70–105, but 5.93 ns → 10.02 ns over the complete
+256-value byte domain. The wider sweep regresses. One warmup pair and five
+alternating pairs use the same release/ThinLTO process; this excludes setup and
+does not establish whole-frame/game speed or automatic profitable selection.
+
 Correctness, applicability and profitability are separate. Graphics constraints,
 exact/disjunctive/explicitly approximate contracts and transformation proofs must
 bind actual source. Names, hashes, profiles and passing fixtures grant no rewrite
@@ -74,7 +86,7 @@ permission. Automatic selection needs comparable offline lifecycle evidence or
 an admitted validated cost model; otherwise keep the conservative CPU baseline.
 Runtime performs no profitability probes.
 
-The local coverage inventory has 7,335 entries and 286 modules with 6,199
+The local coverage inventory has 7,339 entries and 286 modules with 6,199
 named declarations. Full-language feature gates remain open. Inventory presence
 is not implementation, proof or device coverage. Historical receipts retain their
 recorded identities.
@@ -173,16 +185,41 @@ outputs and required-GPU rejection.
 
 Native platform results are retained separately and differ in some cases.
 Even `expf_wide` differs from native F32 exponential in four selected cases.
-The algorithms therefore have not replaced Rigamaroll's camera maths. Full
-camera/frame, state/save, scene and strict performance acceptance remain open.
-No speed, approximation or optimisation authority follows from these tests.
+The shipped game still uses its original host. The current source camera
+candidate uses explicit portable motion algorithms and a complete canonical
+byte-domain lens curve: 256 exact ratio words selected from the retained native
+release baseline. Ordinary builds read this fixed application data and do not
+call platform maths to regenerate it.
+
+The curve clears the historical 272 focal-length differences in the 440-case
+release pose corpus. All 440 original portable controls also remain checked
+through the separate portable policy. Complete-frame acceptance retains every
+original 114-history / 279-update input and adds 99 histories, completing all
+36 application FOV values at shakes 0/50/100: 213 histories, 378 updates and 591
+complete calls agree on all four CPU implementations, including exact state and
+165 cross-host restores. These are bounded native-release comparisons, not
+universal platform-libm equivalence or full game adoption.
+
+The combined source-owned simulation/camera/level scene also passes its complete
+unchanged six-history / 42-frame / 240-call corpus with the canonical camera,
+including 18 failed transactions, twelve speculative level-key changes and
+60 cross-host restores. Its native/reference/JavaScript/Wasm checkpoints agree.
+
+The generated compute host rejects required GPU execution for the current
+optional-F32/bit-conversion lens expression and preserves exact CPU fallback.
+This remains a GPU capability gap. Full state/save, application, target rendering,
+Studio, exports and strict whole-game performance acceptance remain open.
+No approximation or optimisation authority follows from these tests.
 
 Selected local receipts in the sibling graphics workspace are
 `proofs/libm-verified.json`, `proofs/trig-verified.json`,
 `proofs/power-verified.json`, `proofs/trig-cpu-fallback-verified.json` and
 `proofs/camera-numerics-verified.json`. Bindings retain source, locked independent
 oracles, complete inputs/outcomes, native differences and reproduction inputs.
-These local receipts are not a published release.
+New camera receipts are `proofs/game-camera-lens/verified.json` and
+`proofs/game-camera-frame-canonical/verified.json`; the separate scalar results
+are in `proofs/game-camera-lens/benchmark/result.json`. These local receipts are
+not a published release.
 
 ## Ink graphics and application source
 

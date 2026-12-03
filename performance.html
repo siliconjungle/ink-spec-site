@@ -11,8 +11,51 @@ not complete game FPS or a cross-platform ranking.</p>
 <p>Eleven ordinary Ink numerical functions pass 38,788 algorithm cases across
 reference, generated Rust, JavaScript and Wasm. The finite corpora include
 exceptional values and do not establish universal accuracy or speed. Some
-original native results differ, so these functions have not replaced the game
-camera maths. CPU fallback does not count as GPU execution.</p>
+original native results differ. The current camera candidate uses a separately
+checked canonical byte-domain lens curve; the shipped game host is unchanged.
+CPU fallback does not count as GPU execution.</p>
+<p>The scalar lens comparison observes 8.40 ns → 5.79 ns on the application FOV
+range 70–105, but 5.93 ns → 10.02 ns on all 256 byte values. The wider domain
+regresses. These paired release/ThinLTO measurements exclude setup and do not
+establish a whole-camera/game improvement or profitable automatic selection.
+Both domains and the raw pairs are retained in the local development report.</p>
+</div></section>
+<section class="chapter" id="record-construction-in-the-compiler-frontend" aria-labelledby="title-record-construction-in-the-compiler-frontend"><h2 id="title-record-construction-in-the-compiler-frontend">Record construction in the compiler frontend</h2><div class="prose"><p>A published frontend change constructs record-update projections once rather
+than revisiting generated bases. On macOS ARM64 with Rust 1.100.0 release builds,
+one warmup and five alternating pairs observe these complete frontend intervals:</p>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Documentation table"><table>
+<thead>
+<tr>
+<th>Functions</th>
+<th align="right">Before median ms</th>
+<th align="right">After median ms</th>
+<th align="right">Change</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>700</td>
+<td align="right">94.929</td>
+<td align="right">76.837</td>
+<td align="right">−19.1%</td>
+</tr>
+<tr>
+<td>1,400</td>
+<td align="right">192.924</td>
+<td align="right">159.095</td>
+<td align="right">−17.5%</td>
+</tr>
+</tbody></table>
+</div><p>Parsing, bounded elaboration, checking and serialization are timed; Cargo,
+fetching, source reads and roundtrip checks are excluded. Existing core images
+remain byte-identical. The complete 2,000-function control still checks; the
+2,100-function case changes from a budget rejection to a checked program under
+the same 200,000-step limit. Rejection time is not a completed-compilation timing.
+This does not establish game FPS or separate lexer/parser/checker phase costs.
+<a href="https://github.com/siliconjungle/ink-lang/blob/e57dcd808692faf7ce8df52849b29be243129b81/bench/record-construction/macos-arm64.json">Exact paired data</a>
+and <a href="https://github.com/siliconjungle/ink-lang/tree/e57dcd808692faf7ce8df52849b29be243129b81/bench/record-construction">reproduction inputs and method</a>
+retain all observations and scope. Full compiler CI remains open because the
+browser composed-512 GPU job crashes during shader preparation; local core and
+compiler checks do not replace that gate.</p>
 </div></section>
 <section class="chapter" id="read-the-comparisons" aria-labelledby="title-read-the-comparisons"><h2 id="title-read-the-comparisons">Read the comparisons</h2><div class="prose"><p>Every result needs a baseline. Adding knowledge to a fixed compiler, improving the compiler itself and comparing with another library answer different questions. Their speedup factors should not be multiplied together.</p>
 <p>The results below retain separate published experiments. Each report retains its acquisition date, source revisions, inputs and controls. Updating the documentation or planner does not rerun those experiments.</p>

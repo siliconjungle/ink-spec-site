@@ -2,15 +2,15 @@
   "schema": 1,
   "reviewed": "2026-12-03",
   "published": false,
-  "distribution_base": "5244c9172da1263fec075cdd0ca5e31722ed9a3e",
+  "distribution_base": "e57dcd808692faf7ce8df52849b29be243129b81",
   "source_overlays": {
     "ink-lang/abi": "79834ebb4f2f91e0ab66896ecdfc4a78bb2fa90d",
     "ink-lang/lowerings/gpu": "0bd5f5df27a1e62a5f72394b86d3c274a5fafe13",
-    "ink-lang/knowledge": "460eaff2c454cf14e073ad9e89202ea1c4b4b42c",
+    "ink-lang/knowledge": "fc27bdb17412345f655a4037e687e10848bd10f3",
     "ink-lang/lowerings/rust": "e35de58b61a9f32f2e566118e6a337114dd0e7f7",
     "ink-lang/runtime": "a1d0dbb4fab10bf196a4cc534d98c0931c87b38e",
-    "ink-lang": "14bb055ac33a87e6628aca4a85adb3a7d9620639",
-    "ink-dungeon": "4bef131384885f536c937aabd6ac6846d398ba87",
+    "ink-lang": "a335644c6f3dcb27d4daeddf2fde917cdc0d4053",
+    "ink-dungeon": "00bf1d11fa49e67c0ac6a07c8f8a5b5f2f6e30f0",
     "ink-studio-ink": "a1d4925eab8bd558e7858c0e972a37d233ab70bb"
   },
   "numerical_cases": 38788,
@@ -18,7 +18,50 @@
   "native_game_equivalence": false,
   "game_adoption": false,
   "gpu_executed": false,
-  "tracked_tasks": 46,
-  "completed_tasks": 31,
-  "scope": "Local development observations only. Not a published package receipt, mathematical proof, game acceptance or performance ranking."
+  "tracked_tasks": 47,
+  "completed_tasks": 32,
+  "scope": "Local development observations only. Not a published package receipt, mathematical proof, game acceptance or performance ranking.",
+  "camera_canonical_lens": {
+    "values": 256,
+    "native_pose_cases": 440,
+    "portable_pose_controls": 440,
+    "pose_native_differences": 0,
+    "frame_histories": 213,
+    "frame_updates": 378,
+    "frame_calls": 591,
+    "frame_cross_restores": 165,
+    "frame_native_differences": 0,
+    "scope": "Local retained native-release corpora, not universal native-libm equivalence, full game adoption or performance acceptance."
+  },
+  "lens_scalar_measurement": {
+    "application_fov": [
+      70,
+      105
+    ],
+    "original_ns": 8.4015,
+    "ink_ns": 5.79175,
+    "complete_byte_original_ns": 5.932292,
+    "complete_byte_ink_ns": 10.022833,
+    "whole_game_accepted": false
+  },
+  "compiler_ci": {
+    "run": 47064218394,
+    "status": "failure",
+    "successful_jobs": 19,
+    "failed_jobs": [
+      "wgpu-browser",
+      "complete-conformance"
+    ],
+    "browser_evidence": "GPU process exit 139 during composed-512 f8 shader preparation; subsequent popErrorScope instance loss. Internal cause unresolved."
+  },
+  "validation_sources": "81f626de382e3b5f665a9c61a0cc93347153ed9d",
+  "combined_scene": {
+    "calls": 240,
+    "frames": 42,
+    "rollback_controls": 18,
+    "cross_restores": 60,
+    "source_identity": "ea2bf406578e91dd75e1a2038ad579d99b94e1014f2a000426deda85983c6168",
+    "scope": "Local default-comfort canonical-camera source, not full application adoption or performance acceptance."
+  },
+  "inventory_entries": 7339
 }
