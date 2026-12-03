@@ -2,6 +2,10 @@
 
 Ink compiles state and computation together. You define the data, the changes it permits and the results you need. The compiler checks the program, checks any proposed optimisation evidence, and emits an implementation for the selected target.
 
+Local graphics/application/numerical progress is documented separately in
+[development status](./development.html); it does not expand this published
+reference or the browser editor's supported syntax.
+
 This page describes the published implementation linked in the footer. Wider proposals are in the separate design draft. Execution support and proof-based replacement support have different limits.
 
 | Part | Responsibility |
@@ -510,7 +514,7 @@ Pure functions are exported through `functions.name(...args)` and dynamic `call(
 
 Generated JavaScript modules also export `ValueCodec`, `JsonCodec`, `TypedJsonCodec`, `valueCodecs` and `callBinary(name, bytes)`. The schema-bound `ink-value-wire-v1` format transports ordinary declared values as binary buffers, preserving exact Int/word values and raw f32 bits. JSON conversion is a separate, fallible boundary. Native Rust exposes `State::call_binary`; the optional Rust/Wasm export is `lang_call_binary`, with `StateInstance.pureBinary` on Wasm hosts. Rust borrowed validation can inspect and relay bytes without building a document tree. Structural validation alone does not establish a source precondition. [JSON and portable values](https://github.com/siliconjungle/ink-lang/blob/{{ink_revision}}/docs/json-and-portable-values.md) defines schemas, limits, number policies and the trust boundary.
 
-`JsonCodec.fromJS(value, limits)` captures plain JavaScript object/array trees as the library `Json` type without a text round trip. `toJS(value, options)` returns detached ordinary objects. These are explicit JS host operations, not new source semantics or an implicit cost in Rust and Rust/Wasm execution. Cycles, accessors and unsupported host values reject. Number output rejects decimal precision loss by default; `numbers: 'bigint'` converts exact integers and `numbers: 'string'` preserves numeric tokens. Known typed records can still use direct calls and `ValueCodec.capture` without dynamic JSON conversion. See the [plain-object example](./#json-across-boundaries) and its linked boundary contract.
+`JsonCodec.fromJS(value, limits)` captures plain JavaScript object/array trees as the library `Json` type without a text round trip. `toJS(value, options)` returns detached ordinary objects. These are explicit JS host operations, not new source semantics or an implicit cost in Rust and Rust/Wasm execution. Cycles, accessors and unsupported host values reject. Number output rejects decimal precision loss by default; `numbers: 'bigint'` converts exact integers and `numbers: 'string'` preserves numeric tokens. Known typed records can still use direct calls and `ValueCodec.capture` without dynamic JSON conversion. See the [plain-object example](./guide.html#json-across-boundaries) and its linked boundary contract.
 
 JavaScript `valueCodec.compact()` creates an `ink-value-session-v1` codec, and `callCompact(name, bytes)` invokes the same pure function and preconditions. Both peers must agree on its exact schema identity and format outside the message. It omits per-message schema hashes and node frames, while retaining type, Unicode, count, byte/node/depth checks and owned results. Portable v1 messages and state checkpoints are unchanged. Native targets do not yet expose direct compact calls.
 

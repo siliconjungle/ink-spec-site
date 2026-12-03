@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "passed": true,
+  "pages": 6,
+  "local_links": 131,
+  "editor_links_installed_by_existing_workflow": 7,
+  "reviewed": "2026-12-03",
+  "scope": "Dated documentation validation. Supported examples use exact published sources; development examples use the local unpublished compiler. Finite checks are not universal compiler, game or performance acceptance. Pages deployment is checked separately.",
+  "published_distribution": "5244c9172da1263fec075cdd0ca5e31722ed9a3e",
+  "playground_distribution": "ede1da12f4adefbb89ea5c91bc13670745d50027",
+  "published_cli_examples": 24,
+  "playground_examples": 14,
+  "learning_task_execution": true,
+  "json_flow_execution": true,
+  "development_examples": 2,
+  "development_graphics_targets": [
+    "wgsl",
+    "webgl2"
+  ],
+  "browser_preview": "Development page layout and published-reference navigation observed through CUA"
+}

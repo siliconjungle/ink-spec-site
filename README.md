@@ -1,6 +1,6 @@
 # Ink documentation
 
-[Live site](https://siliconjungle.github.io/ink-spec-site/) · [Language reference](https://siliconjungle.github.io/ink-spec-site/reference.html) · [Performance evidence](https://siliconjungle.github.io/ink-spec-site/performance.html)
+[Live site](https://siliconjungle.github.io/ink-spec-site/) · [Language reference](https://siliconjungle.github.io/ink-spec-site/reference.html) · [Performance evidence](https://siliconjungle.github.io/ink-spec-site/performance.html) · [Development status](https://siliconjungle.github.io/ink-spec-site/development.html)
 
 A concise introduction to compiling state and computation together, with runnable price-table and ordered-query examples, a JavaScript interface and an explanation of reusable optimisation knowledge. The homepage and guide describe the wider direction of optimising application logic, queries, storage and CPU/Wasm/GPU execution together, distinguishing present capabilities from future storage execution. The 25-topic implementation reference, implementation status and benchmark evidence stay linked from the front page. Wider proposals and historical overviews are kept in a separate design-draft download.
 
@@ -28,6 +28,7 @@ npm run preview
 - `content/guide.md`: the detailed application, JavaScript/JSON, optimisation and target guide at `guide.html`. Previous homepage section links redirect here when their sections have moved.
 - `content/readable-spec.md`: supported-language reference, reviewed against the published compiler revision; unsupported proposals are identified explicitly.
 - `content/performance.md`: separately attributed compiler/planner, fixed-compiler knowledge, JSON/state and lifecycle results, plus current selection policy. Historical measurements keep their original evidence boundaries.
+- `content/development.md` and `content/development.json`: dated local graphics/application/numerical progress, separate from published capabilities. Development examples are labelled `ink-development`, not supported CLI/playground syntax. Source-overlay hashes identify local observations; they are not published package or mathematical proof receipts.
 - `content/spec.md`: committed compiler draft, with absolute links for the download.
 - `content/implementation.json`: exact published distribution used for the reference review and synced draft.
 - `content/environment.json`: independently versioned editor and its own tested distribution revision. The workflow reads this pin; installation checks built provenance. It can lag the current CLI reference.
@@ -61,7 +62,7 @@ Pushes to `main` run `.github/workflows/pages.yml`, which builds, checks and dep
 npm run build:pages
 ```
 
-`dist-pages/` uses `/ink-spec-site/` as its base. The introduction, guide, reference, performance evidence and JSON flow entry points, fonts, scripts and downloads work under that path. Local `dist/` remains a separate root-path preview. Vite's entry points are defined in `vite.config.ts`.
+`dist-pages/` uses `/ink-spec-site/` as its base. The introduction, guide, reference, performance evidence, development status and JSON flow entry points, fonts, scripts and downloads work under that path. Local `dist/` remains a separate root-path preview. Vite's entry points are defined in `vite.config.ts`.
 
 The [browser environment](https://siliconjungle.github.io/ink-spec-site/environment/)
 is built from the exact `ink-environment` revision pinned in the Pages workflow.

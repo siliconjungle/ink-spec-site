@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "reviewed": "2026-12-03",
+  "published": false,
+  "distribution_base": "5244c9172da1263fec075cdd0ca5e31722ed9a3e",
+  "source_overlays": {
+    "ink-lang/abi": "79834ebb4f2f91e0ab66896ecdfc4a78bb2fa90d",
+    "ink-lang/lowerings/gpu": "0bd5f5df27a1e62a5f72394b86d3c274a5fafe13",
+    "ink-lang/knowledge": "460eaff2c454cf14e073ad9e89202ea1c4b4b42c",
+    "ink-lang/lowerings/rust": "e35de58b61a9f32f2e566118e6a337114dd0e7f7",
+    "ink-lang/runtime": "a1d0dbb4fab10bf196a4cc534d98c0931c87b38e",
+    "ink-lang": "14bb055ac33a87e6628aca4a85adb3a7d9620639",
+    "ink-dungeon": "4bef131384885f536c937aabd6ac6846d398ba87",
+    "ink-studio-ink": "a1d4925eab8bd558e7858c0e972a37d233ab70bb"
+  },
+  "numerical_cases": 38788,
+  "public_numerical_functions": 11,
+  "native_game_equivalence": false,
+  "game_adoption": false,
+  "gpu_executed": false,
+  "tracked_tasks": 46,
+  "completed_tasks": 31,
+  "scope": "Local development observations only. Not a published package receipt, mathematical proof, game acceptance or performance ranking."
+}

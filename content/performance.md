@@ -1,3 +1,17 @@
+## Game graphics and numerical comparisons
+
+The [current graphics development](./development.html) has not passed the strict
+whole-game no-regression gate. Three alternating paired shader-only rounds for
+one integer-grid candidate include entrance p50 +0.66% and p95 +4.05%. The
+candidate remains unadopted. These are one-host shader-isolation measurements,
+not complete game FPS or a cross-platform ranking.
+
+Eleven ordinary Ink numerical functions pass 38,788 algorithm cases across
+reference, generated Rust, JavaScript and Wasm. The finite corpora include
+exceptional values and do not establish universal accuracy or speed. Some
+original native results differ, so these functions have not replaced the game
+camera maths. CPU fallback does not count as GPU execution.
+
 ## Read the comparisons
 
 Every result needs a baseline. Adding knowledge to a fixed compiler, improving the compiler itself and comparing with another library answer different questions. Their speedup factors should not be multiplied together.

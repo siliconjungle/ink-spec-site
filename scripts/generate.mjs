@@ -20,7 +20,7 @@ function codePanel(text, label = "Ink · draft syntax", language = "ink") {
 const renderer = new Renderer();
 renderer.code = ({text,lang}) => {
   const inkSnippet=/^\s*(?:module|trainable|adaptive|learn|state|keep|change|query|record|enum|fn|let|var|return)\b/.test(text);
-  const label=lang==="sh"?"Terminal":lang==="ink-cli"?"Ink · current CLI syntax":lang==="ink"?"Ink · supported syntax":
+  const label=lang==="sh"?"Terminal":lang==="ink-development"?"Ink · unpublished development syntax":lang==="ink-cli"?"Ink · current CLI syntax":lang==="ink"?"Ink · supported syntax":
     ["js","javascript"].includes(lang)?"JavaScript":lang==="json"?"JSON":
     lang==="text"?(inkSnippet?"Ink · illustrative syntax":"Schematic"):
     /^(module\s*=|proof_script\s*=)/.test(text)?"Grammar · EBNF":
@@ -50,6 +50,9 @@ const reference = await read("readable-spec.md");
 const guide = await read("guide.md");
 const home = await read("home.md");
 const performance = await read("performance.md");
+const development = await read("development.md");
+const developmentInfo = JSON.parse(await readFile(new URL("../content/development.json", import.meta.url), "utf8"));
+if(developmentInfo.published!==false)throw Error("Local development summary cannot be a published implementation receipt");
 const siteRevision = process.env.GITHUB_SHA || execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim();
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 function sections(markdown, numbered = false) {
@@ -72,7 +75,7 @@ function page(title, body, skip = "guide", landing = false) {
   return `<!doctype html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><meta name="description" content="Ink is a typed language for state and computation, with locally checked optimisation proofs and an independently growing knowledge database. Explore the working prototype, language reference and measured results."><title>${title}</title><link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg"></head>
 <body${landing ? ' class="landing"' : ''}><a class="skip" href="#${skip}">Skip to the content</a><main class="site-shell">${body}
-<footer class="source-link"><a href="%BASE_URL%ink-license.txt">MIT licensed</a><a href="%BASE_URL%third-party-notices.txt">Third-party notices</a><a href="${implementation.repository}/tree/${implementation.revision}">CLI ${implementation.revision.slice(0, 7)}</a><a href="${implementation.repository}/tree/${environment.distribution}">Playground compiler ${environment.distribution.slice(0, 7)}</a><a href="${environment.repository}/tree/${environment.revision}">Editor ${environment.revision.slice(0, 7)}</a><a href="%BASE_URL%build-info.json">Build versions</a></footer>
+<footer class="source-link"><a href="%BASE_URL%ink-license.txt">MIT licensed</a><a href="%BASE_URL%third-party-notices.txt">Third-party notices</a><a href="${implementation.repository}/tree/${implementation.revision}">CLI ${implementation.revision.slice(0, 7)}</a><a href="${implementation.repository}/tree/${environment.distribution}">Playground compiler ${environment.distribution.slice(0, 7)}</a><a href="${environment.repository}/tree/${environment.revision}">Editor ${environment.revision.slice(0, 7)}</a><a href="%BASE_URL%development.html">Development status</a><a href="%BASE_URL%build-info.json">Build versions</a></footer>
 </main><div id="copy-status" class="sr-only" aria-live="polite"></div><script type="module" src="/src/main.ts"></script></body></html>`;
 }
 const homeBody = `<h1 id="ink-title">ink</h1>
@@ -83,7 +86,7 @@ const homeBody = `<h1 id="ink-title">ink</h1>
 <p>Ink's planner searches a growing knowledge library, composing optimisations backed by checked proofs that preserve your program's meaning. As the library grows, those optimisations can compound: rebuilding the same code with the same compiler can produce a better implementation.</p>
 <p class="status-note">Open source. MIT licensed. Working prototype.</p>
 </div>
-<nav class="reading-links" aria-label="Explore Ink"><a href="%BASE_URL%environment/">Try Ink</a><a href="#software-that-learns-and-adapts">Adaptive software</a><a href="%BASE_URL%guide.html">Read the guide</a><a href="https://github.com/siliconjungle/ink-lang">Source code</a></nav>
+<nav class="reading-links" aria-label="Explore Ink"><a href="%BASE_URL%environment/">Try Ink</a><a href="#software-that-learns-and-adapts">Adaptive software</a><a href="%BASE_URL%guide.html">Read the guide</a><a href="%BASE_URL%development.html">Development status</a><a href="https://github.com/siliconjungle/ink-lang">Source code</a></nav>
 <div id="guide" class="chapters">${sections(home)}</div>
 <script type="application/json" id="guide-anchors">${JSON.stringify([...guide.matchAll(/^## (.+)$/gm)].map(m => slug(m[1])))}</script>`;
 await writeFile(new URL("../index.html", import.meta.url), page("ink — state is a program", homeBody, "purpose", true));
@@ -110,16 +113,22 @@ const jsonBody=`<h1 class="reference-title">ink <span>/ JSON flow</span></h1>
 <nav class="reading-links" aria-label="JSON resources"><a href="%BASE_URL%guide.html#json-across-boundaries">Read the guide</a><a href="%BASE_URL%documents.ink">Download the source</a><a href="${implementation.repository}/blob/${implementation.revision}/docs/json-and-portable-values.md">Representation contract</a></nav>
 <section class="chapter" id="json-flow"><h2>Keep the value compiled</h2><div class="prose"><label for="json-input">Input JSON</label><textarea id="json-input" spellcheck="false" rows="7">{"title":"hello","unknown":{"amount":123456789012345678901234567890,"scale":1e10000},"nullable":null}</textarea><label><input type="checkbox" id="json-compact"> Use compact transport with a shared schema</label><button type="button" id="json-run">Run the compiled flow</button><p id="json-status" role="status" aria-live="polite">Loading the compiled program…</p><div class="code-panel" data-native-wrap><pre aria-label="Output JSON"><code id="json-output"></code></pre></div><p>The path is parse → binary request → validated relay → compiled modification → binary reply → JSON output. This demo stays in your browser; an application supplies its own network transport.</p><p>Compact transport omits per-message schema hashes and frame lengths. Both peers must agree on the exact argument/result schemas and transport version before using it. Portable transport identifies the schema in every message.</p><p>Compiled calls materialize target values. This demonstrates portable binary interoperability, without claiming zero-copy execution or a measured speedup.</p></div></section>`;
 await writeFile(new URL('../json.html',import.meta.url),page('ink — JSON and compiled values',jsonBody,'json-flow').replace('</body>','<script type="module" src="/src/json-demo.ts"></script></body>'));
+const developmentBody=`<h1 class="reference-title">ink <span>/ development</span></h1>
+<div class="intro"><p>Local integration reviewed ${esc(developmentInfo.reviewed)}. These features are not yet a published package release.</p></div>
+<nav class="reading-links" aria-label="Development resources"><a href="%BASE_URL%">Introduction</a><a href="%BASE_URL%reference.html">Published reference</a><a href="%BASE_URL%performance.html">Performance evidence</a><a href="%BASE_URL%development-info.json">Development provenance</a></nav>
+<div id="development" class="chapters">${sections(development)}</div>`;
+await writeFile(new URL("../development.html",import.meta.url),page("ink — development status",developmentBody,"development"));
 await mkdir(new URL("../public", import.meta.url), { recursive: true });
 await writeFile(new URL("../public/ink-specification.md", import.meta.url), `# Ink implementation reference\n\nReviewed against [published implementation ${implementation.revision.slice(0, 7)}](${implementation.repository}/tree/${implementation.revision}). This describes supported behaviour; wider proposals and historical overviews are in the [separate design draft](https://siliconjungle.github.io/ink-spec-site/ink-design-draft.md).\n\n${reference}`);
 await writeFile(new URL("../public/ink-design-draft.md", import.meta.url), spec);
+await writeFile(new URL("../public/development-info.json",import.meta.url),JSON.stringify(developmentInfo,null,2)+"\n");
 await writeFile(new URL("../public/totals.ink", import.meta.url), hello + "\n");
 const prices = home.match(/```ink\n([\s\S]*?)\n```/)?.[1];
 if (!prices) throw new Error("Missing homepage program.");
 await writeFile(new URL("../public/prices.ink", import.meta.url), prices + "\n");
 await writeFile(new URL("../public/build-info.json", import.meta.url), JSON.stringify({
   schema: 1, site_revision: siteRevision, implementation,
-  environment,
+  environment, development:developmentInfo,
 }, null, 2) + "\n");
 await writeFile(new URL('../public/ink-license.txt', import.meta.url), await readFile(new URL('../LICENSE', import.meta.url), 'utf8'));
 const documents=guide.match(/```ink\n(module documents;[\s\S]*?)\n```/)?.[1];

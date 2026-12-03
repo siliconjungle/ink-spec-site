@@ -1,3 +1,13 @@
+## Graphics and one-source applications
+
+Work is underway to author Rigamaroll, Ink Studio, rendering and their application
+loops in Ink, using generic native/browser hosts. Selected renderer, application
+and numerical comparisons pass; complete ports, target exports and strict game
+performance remain unfinished.
+
+[Read the current development status](./development.html). These features are
+local integration work, separate from the published CLI and browser editor.
+
 ## A small example
 
 Store prices. Define their total. Update the prices without letting the total drift out of sync.

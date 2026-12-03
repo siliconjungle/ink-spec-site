@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><meta name="description" content="Ink is a typed language for state and computation, with locally checked optimisation proofs and an independently growing knowledge database. Explore the working prototype, language reference and measured results."><title>ink — development status</title><link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg"></head>
+<body><a class="skip" href="#development">Skip to the content</a><main class="site-shell"><h1 class="reference-title">ink <span>/ development</span></h1>
+<div class="intro"><p>Local integration reviewed 2026-12-03. These features are not yet a published package release.</p></div>
+<nav class="reading-links" aria-label="Development resources"><a href="%BASE_URL%">Introduction</a><a href="%BASE_URL%reference.html">Published reference</a><a href="%BASE_URL%performance.html">Performance evidence</a><a href="%BASE_URL%development-info.json">Development provenance</a></nav>
+<div id="development" class="chapters"><section class="chapter" id="intended-application" aria-labelledby="title-intended-application"><h2 id="title-intended-application">Intended application</h2><div class="prose"><p>Deliver one Ink-authored Rigamaroll application and complete Ink Studio using
+the same libraries, with generated generic platform hosts. No game-specific
+handwritten Rust, JavaScript or WGSL should remain. Generic platform adapters
+still implement OS/browser APIs. General graphics, source constraints and allowed
+behavior sets, checked optimisation, CPU/GPU/format/layout/boundary planning,
+learning/rendering loops and complete web/macOS/Windows acceptance remain in scope.</p>
+</div></section>
+<section class="chapter" id="current-evidence-and-its-boundaries" aria-labelledby="title-current-evidence-and-its-boundaries"><h2 id="title-current-evidence-and-its-boundaries">Current evidence and its boundaries</h2><div class="prose"><div class="table-scroll" role="region" tabindex="0" aria-label="Documentation table"><table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Bounded evidence</th>
+<th>Remaining boundary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Typed graphics</td>
+<td>Ink vertex/fragment source and libraries, WGSL/GLSL ES emission, shared ABI and render hosts</td>
+<td>Full graphics coverage, numerical/refinement proofs and device coverage</td>
+</tr>
+<tr>
+<td>Compute</td>
+<td>Bounded entries and writable storage on real Metal/WebGPU fixtures; WebGL2 rejects compute</td>
+<td>Workgroup memory, barriers, atomics, derivatives/uniformity and general scheduling</td>
+</tr>
+<tr>
+<td>Game renderer</td>
+<td>Typed Ink source; 165 frozen native images match</td>
+<td>Complete browser scenes/lifecycle and strict performance</td>
+</tr>
+<tr>
+<td>Browser candidate</td>
+<td>One complete 448×252 entrance matches native WebGL2 output exactly</td>
+<td>Split graph exact matches: native 133/166, WebGPU 28/166, WebGL2 11/166; full matrix open</td>
+</tr>
+<tr>
+<td>Application protocol</td>
+<td>Generated native/browser fixture hosts; exact fixture state/pixels; explicit JS or Wasm CPU</td>
+<td>Complete effects, timing, recovery and actual game/Studio migration</td>
+</tr>
+<tr>
+<td>Game CPU policy</td>
+<td>Flow, menus, controls, Book/progression and several camera components compared independently</td>
+<td>Animated camera, frame assembly, save codecs and integrated game loop</td>
+</tr>
+<tr>
+<td>Numerical libraries</td>
+<td>Eleven Ink functions; 38,788 cases agree across reference/native/JS/Wasm</td>
+<td>Native platform differences; no game adoption or universal accuracy proof</td>
+</tr>
+<tr>
+<td>Studio rendering</td>
+<td>Main splat/contour/palette shaders authored in Ink; selected native/browser comparisons</td>
+<td>Full application, resources/lifecycle, game consumption and performance</td>
+</tr>
+</tbody></table>
+</div><p>The shipped game still uses its original host integration. Pure policy histories
+and generic fixtures do not prove full game state, saves or performance. CPU
+fallback is not GPU execution evidence.</p>
+</div></section>
+<section class="chapter" id="remaining-tasks" aria-labelledby="title-remaining-tasks"><h2 id="title-remaining-tasks">Remaining tasks</h2><div class="prose"><p>The local generated ledger <code>coverage/TASKS.md</code> has 31 completed tasks out of 46,
+with no stale receipts at this review. Different task sizes make that unsuitable
+as a completion percentage. Its 15 open tasks are:</p>
+<ol>
+<li>Finish the one-source game, animated camera, frame assembly and game loop.</li>
+<li>Finish common effects, input, audio, storage and recovery.</li>
+<li>Finish Ink Studio in these libraries and integrate its output with the game.</li>
+<li>Close the complete browser scene/lifecycle matrix.</li>
+<li>Pass strict whole-game performance acceptance.</li>
+<li>Complete required compute/effect/uniformity graphics coverage.</li>
+<li>Connect graphics behavior sets/refinements to source-bound proofs.</li>
+<li>Author reusable graphics optimisation laws in knowledge.</li>
+<li>Select admitted CPU/GPU, representation and boundary plans using comparable costs.</li>
+<li>Connect learning state/objectives/feedback to rendering.</li>
+<li>Implement the admitted rendering differentiation domain.</li>
+<li>Validate learned shader and execution-plan proposals.</li>
+<li>Complete WebGPU/WebGL2 application exports and recovery.</li>
+<li>Complete required macOS/Windows install, lifecycle and performance matrices.</li>
+<li>Finish independent packages, pins/locks, core receipt, CI and publication.</li>
+</ol>
+<p>macOS arm64 Metal and selected Chrome GPU paths have component evidence.
+macOS x64, Windows Direct3D/Vulkan and required Safari/Firefox paths do not have
+complete end-to-end acceptance. Native iOS, Android and Linux delivery are not
+established by these results. WebGL2 has a separate capability contract; WGSL
+compute does not become WebGL2 compute through translation.</p>
+</div></section>
+<section class="chapter" id="performance-and-authority" aria-labelledby="title-performance-and-authority"><h2 id="title-performance-and-authority">Performance and authority</h2><div class="prose"><p>The strict performance gate remains open. Three alternating paired shader-only
+rounds for the integer-grid candidate include entrance p50 +0.66% and p95 +4.05%.
+This is one-host shader isolation, not complete game FPS. The candidate remains
+unadopted. Preserve losing measurements and the original baseline.</p>
+<p>Correctness, applicability and profitability are separate. Graphics constraints,
+exact/disjunctive/explicitly approximate contracts and transformation proofs must
+bind actual source. Names, hashes, profiles and passing fixtures grant no rewrite
+permission. Automatic selection needs comparable offline lifecycle evidence or
+an admitted validated cost model; otherwise keep the conservative CPU baseline.
+Runtime performs no profitability probes.</p>
+<p>The local coverage inventory has 7,335 entries and 286 modules with 6,199
+named declarations. Full-language feature gates remain open. Inventory presence
+is not implementation, proof or device coverage. Historical receipts retain their
+recorded identities.</p>
+</div></section>
+<section class="chapter" id="further-documentation-and-evidence" aria-labelledby="title-further-documentation-and-evidence"><h2 id="title-further-documentation-and-evidence">Further documentation and evidence</h2><div class="prose"><p><a href="./reference.html">The implementation reference</a>, <a href="./guide.html">guide</a> and
+<a href="./performance.html">performance evidence</a> describe the published compiler.
+The development numerical API below requires unpublished compiler/library work.</p>
+<p>Local task/coverage ledgers live under <code>coverage/</code>. The sibling graphics workspace
+retains <code>ink-dungeon/ink/APPLICATION-PORT.md</code>, <code>implementation-status.json</code> and
+source-bound receipts under <code>proofs/</code>, including <code>camera-numerics-verified.json</code>.
+Those paths may be absent from a standalone language checkout. Local Git source
+overlays preserve reproduction inputs; they are not published-main/CI receipts.
+Older reports absent from a trimmed checkout remain in Git with historical scope.</p>
+</div></section>
+<section class="chapter" id="numerical-libraries" aria-labelledby="title-numerical-libraries"><h2 id="title-numerical-libraries">Numerical libraries</h2><div class="prose"><p>These are ordinary Ink algorithms with explicit input/output types.</p>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Documentation table"><table>
+<thead>
+<tr>
+<th>Import</th>
+<th>Function</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>std:libm</code></td>
+<td><code>scalbnf(x:f32,n:i32)-&gt;f32</code></td>
+<td>Binary32 scaling by an integer power of two</td>
+</tr>
+<tr>
+<td><code>std:libm</code></td>
+<td><code>scalbn(x:f64,n:i32)-&gt;f64</code></td>
+<td>Binary64 exponent scaling</td>
+</tr>
+<tr>
+<td><code>std:libm</code></td>
+<td><code>expf(x:f32)-&gt;f32</code></td>
+<td>Explicit binary32 exponential algorithm</td>
+</tr>
+<tr>
+<td><code>std:libm</code></td>
+<td><code>exp(x:f64)-&gt;f64</code></td>
+<td>Explicit binary64 exponential algorithm</td>
+</tr>
+<tr>
+<td><code>std:libm</code></td>
+<td><code>expf_wide(x:f32)-&gt;f32</code></td>
+<td>Binary64 exponential followed by F32 narrowing</td>
+</tr>
+<tr>
+<td><code>std:libm</code></td>
+<td><code>hypotf(x:f32,y:f32)-&gt;f32</code></td>
+<td>Scaled hypotenuse with binary64 squared-sum intermediates</td>
+</tr>
+<tr>
+<td><code>std:trig</code></td>
+<td><code>sinf(x:f32)-&gt;f32</code></td>
+<td>Sine, radians</td>
+</tr>
+<tr>
+<td><code>std:trig</code></td>
+<td><code>cosf(x:f32)-&gt;f32</code></td>
+<td>Cosine, radians</td>
+</tr>
+<tr>
+<td><code>std:trig</code></td>
+<td><code>tanf(x:f32)-&gt;f32</code></td>
+<td>Tangent, radians</td>
+</tr>
+<tr>
+<td><code>std:trig</code></td>
+<td><code>sincosf(x:f32)-&gt;Vec2&lt;f32&gt;</code></td>
+<td>Sine in <code>.x</code>, cosine in <code>.y</code></td>
+</tr>
+<tr>
+<td><code>std:power</code></td>
+<td><code>powf(x:f32,y:f32)-&gt;f32</code></td>
+<td>Binary32 power, including signed/special-value branches</td>
+</tr>
+</tbody></table>
+</div><div class="code-panel"><button type="button" class="copy" aria-label="Copy Ink · unpublished development syntax example" data-copy="code-1">copy</button><pre tabindex="0" aria-label="Ink · unpublished development syntax example"><code id="code-1"><span class="tok-keyword">module</span> example.numerical_libraries;
+
+<span class="tok-keyword">import</span> <span class="tok-string">&quot;std:libm&quot;</span> <span class="tok-keyword">as</span> libm;
+
+<span class="tok-keyword">import</span> <span class="tok-string">&quot;std:trig&quot;</span> <span class="tok-keyword">as</span> trig;
+
+<span class="tok-keyword">import</span> <span class="tok-string">&quot;std:power&quot;</span> <span class="tok-keyword">as</span> power;
+
+<span class="tok-keyword">fn</span> <span class="tok-function">response</span>(<span class="tok-property">angle</span>: <span class="tok-type">f32</span>, <span class="tok-property">age</span>: <span class="tok-type">f32</span>) <span class="tok-operator">-&gt;</span> <span class="tok-type">Vec3</span><span class="tok-operator">&lt;</span><span class="tok-type">f32</span><span class="tok-operator">&gt;</span> {
+    <span class="tok-keyword">let</span> pair <span class="tok-operator">=</span> trig.<span class="tok-function">sincosf</span>(angle);
+    <span class="tok-keyword">return</span> <span class="tok-function">vec3</span>(pair.x, pair.y, libm.<span class="tok-function">expf</span>( <span class="tok-operator">-</span> <span class="tok-number">7.0</span> <span class="tok-operator">*</span> age));
+}
+
+<span class="tok-keyword">fn</span> <span class="tok-function">weight</span>(<span class="tok-property">value</span>: <span class="tok-type">f32</span>) <span class="tok-operator">-&gt;</span> <span class="tok-type">f32</span> {
+    <span class="tok-keyword">return</span> power.<span class="tok-function">powf</span>(value, <span class="tok-number">1.6</span>);
+}
+</code></pre></div><p><code>std:math</code> remains separate. Its <code>sin_approx</code>, <code>cos_approx</code>, <code>exp_approx</code> and
+<code>log_approx</code> return <code>Option</code> and reject inputs outside their stated domains.
+Importing another module does not replace them or authorize changing existing
+arithmetic or host math calls.</p>
+</div></section>
+<section class="chapter" id="numerical-contracts-and-device-limits" aria-labelledby="title-numerical-contracts-and-device-limits"><h2 id="title-numerical-contracts-and-device-limits">Numerical contracts and device limits</h2><div class="prose"><p>Calling a function selects its authored floating-point operation sequence.
+CPU primitives provide separate round-to-nearest, ties-to-even operations,
+gradual underflow and existing NaN rules: arithmetic/conversion canonicalizes
+NaNs, while direct returns can preserve input payloads. Exception flags and errno
+are not observable state. Reassociation, fused multiply/add, reduced precision
+and native-intrinsic substitution need separate admission.</p>
+<p>The scaling, exponential, hypotenuse, power and trigonometric kernels derive from
+pure Rust libm 0.2.16 with default features disabled, commit
+<code>dfd2203a4d6110820ad7bb65cafe1bf331a03a3d</code> in
+<a href="https://github.com/rust-lang/compiler-builtins/tree/dfd2203a4d6110820ad7bb65cafe1bf331a03a3d/libm">rust-lang/compiler-builtins</a>.
+The trigonometric large-input reducer is separate authored integer arithmetic
+with 384 reciprocal bits and bounded binary reduction. It covers the F32 input
+representation without claiming the upstream reduction sequence or a universal
+accuracy proof. Upstream error analysis is not an Ink proof. Notices remain in
+<code>knowledge/libraries/LIBM-NOTICE.md</code> and each module.</p>
+<p>Reference, Rust, JavaScript and Wasm CPU implementations execute these routines.
+Binary64 and exact integer intermediates are not silently narrowed for a device.
+A generic GPU bundle may build with a CPU fallback reason; <code>gpu-required</code> rejects
+unavailable GPU execution. Successful bundle generation and CPU outputs are not
+GPU coverage. This domain differs from native numerical contracts inside a
+graphics region.</p>
+</div></section>
+<section class="chapter" id="numerical-validation-and-game-compatibility" aria-labelledby="title-numerical-validation-and-game-compatibility"><h2 id="title-numerical-validation-and-game-compatibility">Numerical validation and game compatibility</h2><div class="prose"><div class="table-scroll" role="region" tabindex="0" aria-label="Documentation table"><table>
+<thead>
+<tr>
+<th>Corpus</th>
+<th align="right">Cases</th>
+<th>Independent comparison</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Scaling/exponentials/hypotenuse</td>
+<td align="right">8,818</td>
+<td>Pinned libm and all four CPU implementations</td>
+</tr>
+<tr>
+<td>Trigonometry</td>
+<td align="right">10,260</td>
+<td>Same, including large inputs and reduction boundaries</td>
+</tr>
+<tr>
+<td>Power</td>
+<td align="right">19,710</td>
+<td>Same, including camera <code>x^1.6</code> inputs and special branches</td>
+</tr>
+</tbody></table>
+</div><p>All 38,788 cases agree exactly across the four CPU implementations, including
+complete query outcomes and final fixture checkpoints. These finite corpora
+include exceptional values; they are not universal accuracy proofs or complete
+game histories. A separate generic host check verifies ten exact CPU/JavaScript
+outputs and required-GPU rejection.</p>
+<p>Native platform results are retained separately and differ in some cases.
+Even <code>expf_wide</code> differs from native F32 exponential in four selected cases.
+The algorithms therefore have not replaced Rigamaroll&#39;s camera maths. Full
+camera/frame, state/save, scene and strict performance acceptance remain open.
+No speed, approximation or optimisation authority follows from these tests.</p>
+<p>Selected local receipts in the sibling graphics workspace are
+<code>proofs/libm-verified.json</code>, <code>proofs/trig-verified.json</code>,
+<code>proofs/power-verified.json</code>, <code>proofs/trig-cpu-fallback-verified.json</code> and
+<code>proofs/camera-numerics-verified.json</code>. Bindings retain source, locked independent
+oracles, complete inputs/outcomes, native differences and reproduction inputs.
+These local receipts are not a published release.</p>
+</div></section>
+<section class="chapter" id="ink-graphics-and-application-source" aria-labelledby="title-ink-graphics-and-application-source"><h2 id="title-ink-graphics-and-application-source">Ink graphics and application source</h2><div class="prose"><p>The local compiler accepts named functions and resources inside a <code>graphics</code>
+region and compiles checked source to WGSL or GLSL ES 3.00. Ordinary Ink also
+authors render-pass declarations and the application state/event/command loop.
+Generic runtime adapters implement window/canvas, GPU and platform APIs.
+This removes the need for handwritten per-platform game code only once the
+complete application migration and all acceptance gates are finished.</p>
+<div class="code-panel"><button type="button" class="copy" aria-label="Copy Ink · unpublished development syntax example" data-copy="code-2">copy</button><pre tabindex="0" aria-label="Ink · unpublished development syntax example"><code id="code-2"><span class="tok-keyword">module</span> example.development_graphics;
+graphics {
+    @fragment @<span class="tok-function">location</span>(<span class="tok-number">0</span>)
+    <span class="tok-keyword">fn</span> <span class="tok-function">color</span>(@<span class="tok-function">builtin</span>(position) <span class="tok-property">p</span>:<span class="tok-type">Vec4</span><span class="tok-operator">&lt;</span><span class="tok-type">f32</span><span class="tok-operator">&gt;</span>)<span class="tok-operator">-&gt;</span><span class="tok-type">Vec4</span><span class="tok-operator">&lt;</span><span class="tok-type">f32</span><span class="tok-operator">&gt;</span> {
+        <span class="tok-keyword">return</span> <span class="tok-type">Vec4</span><span class="tok-operator">&lt;</span><span class="tok-type">f32</span><span class="tok-operator">&gt;</span>(p.x <span class="tok-operator">/</span> <span class="tok-number">256.0</span>, p.y <span class="tok-operator">/</span> <span class="tok-number">256.0</span>, <span class="tok-number">0.0</span>, <span class="tok-number">1.0</span>);
+    }
+}</code></pre></div><p>This syntax example is checked with the local development compiler; it is not
+a promise that the published CLI or independently pinned browser editor accepts
+it. The ordinary application protocol returns ordered commands after a committed
+model step; emitting core-event step entries currently reject because no app
+outbox consumer exists. Full input/audio/save/recovery behavior is unfinished.</p>
+<p>Graphics precision follows the explicit target contract. CPU exact arithmetic is
+a different domain. Format/precision reduction, pass changes, CPU/GPU moves and
+learned proposals still require source-bound admission and comparable lifecycle
+costs. Current compute rejects WebGL2; no implicit equivalent rewrite is claimed.</p>
+</div></section></div>
+<footer class="source-link"><a href="%BASE_URL%ink-license.txt">MIT licensed</a><a href="%BASE_URL%third-party-notices.txt">Third-party notices</a><a href="https://github.com/siliconjungle/ink-lang/tree/5244c9172da1263fec075cdd0ca5e31722ed9a3e">CLI 5244c91</a><a href="https://github.com/siliconjungle/ink-lang/tree/ede1da12f4adefbb89ea5c91bc13670745d50027">Playground compiler ede1da1</a><a href="https://github.com/siliconjungle/ink-environment/tree/813867210c78a61d8cc7f6682820067ca6815539">Editor 8138672</a><a href="%BASE_URL%development.html">Development status</a><a href="%BASE_URL%build-info.json">Build versions</a></footer>
+</main><div id="copy-status" class="sr-only" aria-live="polite"></div><script type="module" src="/src/main.ts"></script></body></html>

@@ -10,6 +10,7 @@ export default defineConfig({
         reference: resolve(import.meta.dirname, "reference.html"),
         performance: resolve(import.meta.dirname, "performance.html"),
         json: resolve(import.meta.dirname, "json.html"),
+        development: resolve(import.meta.dirname, "development.html"),
       },
     },
   },

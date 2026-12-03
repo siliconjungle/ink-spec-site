@@ -1,3 +1,11 @@
+## Graphics and application development
+
+The [development status](./development.html) describes the local typed graphics,
+application host and numerical-library work, including its remaining tasks and
+native compatibility differences. It is not part of the published reference
+merely because it is documented here. The supported examples below continue to
+use the exact published compiler revision in the footer.
+
 ## Current language additions
 
 The reference now follows the published CLI revision linked in this page's footer.
@@ -804,7 +812,7 @@ No automatic profitable placement follows from GPU eligibility.
 [Device checks, timings and clean-source shader images](https://github.com/siliconjungle/ink-lang/blob/43648be78625e60b1dc3022f74b551aabc6cd556/reports/scalar-gpu-stages-2026-10-16/README.md).
 
 [Compile the longer program](https://github.com/siliconjungle/ink-lang/blob/{{ink_revision}}/docs/frozen-composition.md) ·
-[Measurements and startup costs](./performance.html#longer-frozen-programs) ·
+[Measurements and startup costs](./performance.html#frozen-program-with-live-weights) ·
 [Exact prefix proofs, source checks and browser histories](https://github.com/siliconjungle/ink-lang/blob/fc714b545d1fc56896d397d96dc8b20095278ddb/reports/parametric-prefix-proofs-2026-10-16/README.md).
 
 ## Give the planner an authored goal

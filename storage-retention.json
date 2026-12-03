@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "keep": [
+    {
+      "path": ".github",
+      "reason": "Active documentation source, pinned dependencies or required public source assets; Git retains previous revisions"
+    },
+    {
+      "path": "content",
+      "reason": "Active documentation source, pinned dependencies or required public source assets; Git retains previous revisions"
+    },
+    {
+      "path": "scripts",
+      "reason": "Active documentation source, pinned dependencies or required public source assets; Git retains previous revisions"
+    },
+    {
+      "path": "src",
+      "reason": "Active documentation source, pinned dependencies or required public source assets; Git retains previous revisions"
+    },
+    {
+      "path": "public",
+      "reason": "Active documentation source, pinned dependencies or required public source assets; Git retains previous revisions"
+    },
+    {
+      "path": "package.json",
+      "reason": "Active documentation source, pinned dependencies or required public source assets; Git retains previous revisions"
+    },
+    {
+      "path": "package-lock.json",
+      "reason": "Active documentation source, pinned dependencies or required public source assets; Git retains previous revisions"
+    },
+    {
+      "path": "README.md",
+      "reason": "Active documentation source, pinned dependencies or required public source assets; Git retains previous revisions"
+    },
+    {
+      "path": "LICENSE",
+      "reason": "Active documentation source, pinned dependencies or required public source assets; Git retains previous revisions"
+    },
+    {
+      "path": "vite.config.ts",
+      "reason": "Active documentation source, pinned dependencies or required public source assets; Git retains previous revisions"
+    },
+    {
+      "path": "tsconfig.json",
+      "reason": "Active documentation source, pinned dependencies or required public source assets; Git retains previous revisions"
+    },
+    {
+      "path": "index.html",
+      "reason": "Active documentation source, pinned dependencies or required public source assets; Git retains previous revisions"
+    },
+    {
+      "path": "guide.html",
+      "reason": "Active documentation source, pinned dependencies or required public source assets; Git retains previous revisions"
+    },
+    {
+      "path": "reference.html",
+      "reason": "Active documentation source, pinned dependencies or required public source assets; Git retains previous revisions"
+    },
+    {
+      "path": "performance.html",
+      "reason": "Active documentation source, pinned dependencies or required public source assets; Git retains previous revisions"
+    },
+    {
+      "path": "json.html",
+      "reason": "Active documentation source, pinned dependencies or required public source assets; Git retains previous revisions"
+    }
+  ],
+  "safe_to_remove": []
+}

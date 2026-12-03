@@ -1,9 +1,15 @@
 <!doctype html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><meta name="description" content="Ink is a typed language for state and computation, with locally checked optimisation proofs and an independently growing knowledge database. Explore the working prototype, language reference and measured results."><title>ink — guide</title><link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg"></head>
 <body><a class="skip" href="#guide">Skip to the content</a><main class="site-shell"><h1 class="reference-title">ink <span>/ guide</span></h1>
-<div class="intro"><p>From a small stateful program to application boundaries, learning and proof-checked optimisation.</p><p>Current CLI: <a href="https://github.com/siliconjungle/ink-lang/tree/fba4c054b030048eb957517bd7b67803d05eb69f">fba4c05</a>. Playground compiler: <a href="https://github.com/siliconjungle/ink-lang/tree/ede1da12f4adefbb89ea5c91bc13670745d50027">ede1da1</a>. Newer CLI examples are labelled separately.</p></div>
+<div class="intro"><p>From a small stateful program to application boundaries, learning and proof-checked optimisation.</p><p>Current CLI: <a href="https://github.com/siliconjungle/ink-lang/tree/5244c9172da1263fec075cdd0ca5e31722ed9a3e">5244c91</a>. Playground compiler: <a href="https://github.com/siliconjungle/ink-lang/tree/ede1da12f4adefbb89ea5c91bc13670745d50027">ede1da1</a>. Newer CLI examples are labelled separately.</p></div>
 <nav class="reading-links" aria-label="Guide topics"><a href="%BASE_URL%">Introduction</a><a href="#bring-it-into-your-app">Embedding Ink</a><a href="#javascript-values-without-json">JavaScript values</a><a href="#json-across-boundaries">JSON</a><a href="%BASE_URL%reference.html">Reference</a><a href="%BASE_URL%performance.html">Performance</a></nav>
-<div id="guide" class="chapters"><section class="chapter" id="current-language-additions" aria-labelledby="title-current-language-additions"><h2 id="title-current-language-additions">Current language additions</h2><div class="prose"><p>The reference now follows the published CLI revision linked in this page&#39;s footer.
+<div id="guide" class="chapters"><section class="chapter" id="graphics-and-application-development" aria-labelledby="title-graphics-and-application-development"><h2 id="title-graphics-and-application-development">Graphics and application development</h2><div class="prose"><p>The <a href="./development.html">development status</a> describes the local typed graphics,
+application host and numerical-library work, including its remaining tasks and
+native compatibility differences. It is not part of the published reference
+merely because it is documented here. The supported examples below continue to
+use the exact published compiler revision in the footer.</p>
+</div></section>
+<section class="chapter" id="current-language-additions" aria-labelledby="title-current-language-additions"><h2 id="title-current-language-additions">Current language additions</h2><div class="prose"><p>The reference now follows the published CLI revision linked in this page&#39;s footer.
 The browser playground remains on its own tested compiler; examples labelled
 “current CLI syntax” can require a local build. The sections below describe new
 interfaces, while performance studies keep their original revisions and controls.</p>
@@ -52,9 +58,9 @@ nontrivial edit only if the exact objective strictly improves on the supplied da
 An optional <code>--allow-equal</code> permits equal scores. A person, trainer or model may
 propose rows; the proposal carries no proof authority. Use data held out from the
 proposer to assess acceptance. A frozen learned root has no setter.</p>
-<p><a href="https://github.com/siliconjungle/ink-lang/blob/fba4c054b030048eb957517bd7b67803d05eb69f/docs/learnable-holes.md">Hole syntax, guarded MLP example and bounds</a> ·
-<a href="https://github.com/siliconjungle/ink-lang/blob/fba4c054b030048eb957517bd7b67803d05eb69f/docs/learn-rows.md">Rows, edits and host API</a> ·
-<a href="https://github.com/siliconjungle/ink-lang/blob/fba4c054b030048eb957517bd7b67803d05eb69f/docs/relaxed-meanings.md">Relaxed training and limits</a>.</p>
+<p><a href="https://github.com/siliconjungle/ink-lang/blob/5244c9172da1263fec075cdd0ca5e31722ed9a3e/docs/learnable-holes.md">Hole syntax, guarded MLP example and bounds</a> ·
+<a href="https://github.com/siliconjungle/ink-lang/blob/5244c9172da1263fec075cdd0ca5e31722ed9a3e/docs/learn-rows.md">Rows, edits and host API</a> ·
+<a href="https://github.com/siliconjungle/ink-lang/blob/5244c9172da1263fec075cdd0ca5e31722ed9a3e/docs/relaxed-meanings.md">Relaxed training and limits</a>.</p>
 </div></section>
 <section class="chapter" id="call-typed-services-and-models" aria-labelledby="title-call-typed-services-and-models"><h2 id="title-call-typed-services-and-models">Call typed services and models</h2><div class="prose"><p>Declare external requests with <code>effect</code>, then orchestrate them with a <code>task</code>.
 The host supplies the handler; a language model can be one handler. Ink validates
@@ -80,7 +86,7 @@ wait for every earlier step. A task preserves source-order outcomes, but each
 change is a separate transaction: an external failure does not undo an earlier
 commit. Use ordered effects for outside writes; unordered requests must be safe
 to start speculatively. Task-level loops/branches and native/Wasm runners remain
-open. <a href="https://github.com/siliconjungle/ink-lang/blob/fba4c054b030048eb957517bd7b67803d05eb69f/docs/effect-tasks.md">Scheduling, host code, replay and limits</a>.</p>
+open. <a href="https://github.com/siliconjungle/ink-lang/blob/5244c9172da1263fec075cdd0ca5e31722ed9a3e/docs/effect-tasks.md">Scheduling, host code, replay and limits</a>.</p>
 </div></section>
 <section class="chapter" id="train-publish-and-continue-serving" aria-labelledby="title-train-publish-and-continue-serving"><h2 id="title-train-publish-and-continue-serving">Train, publish and continue serving</h2><div class="prose"><p>Learning is explicit in every phase. Offline training can seed a build;
 <code>build-model</code> packages the captured program, complete startup state and lineage.
@@ -98,9 +104,9 @@ retain the degrees of freedom they promise. Neither training loss nor a frozen
 value supplies an optimization proof. Parallel training workers, general device
 optimizer execution and automatic convergence guarantees remain outside this
 cooperative service contract.</p>
-<p><a href="https://github.com/siliconjungle/ink-lang/blob/fba4c054b030048eb957517bd7b67803d05eb69f/docs/learning-lifecycle.md">Learning phases</a> ·
-<a href="https://github.com/siliconjungle/ink-lang/blob/fba4c054b030048eb957517bd7b67803d05eb69f/docs/continuous-learning.md">Runnable continuous service and recovery</a> ·
-<a href="https://github.com/siliconjungle/ink-lang/blob/fba4c054b030048eb957517bd7b67803d05eb69f/docs/trained-builds.md">Build-stage packaging</a>.</p>
+<p><a href="https://github.com/siliconjungle/ink-lang/blob/5244c9172da1263fec075cdd0ca5e31722ed9a3e/docs/learning-lifecycle.md">Learning phases</a> ·
+<a href="https://github.com/siliconjungle/ink-lang/blob/5244c9172da1263fec075cdd0ca5e31722ed9a3e/docs/continuous-learning.md">Runnable continuous service and recovery</a> ·
+<a href="https://github.com/siliconjungle/ink-lang/blob/5244c9172da1263fec075cdd0ca5e31722ed9a3e/docs/trained-builds.md">Build-stage packaging</a>.</p>
 </div></section>
 <section class="chapter" id="inspect-circuits-order-and-placement" aria-labelledby="title-inspect-circuits-order-and-placement"><h2 id="title-inspect-circuits-order-and-placement">Inspect circuits, order and placement</h2><div class="prose"><p>Finite authored rules and learned choice tables can compile into one exact
 <code>ink-circuit-v1</code> network of affine, ReLU and ReGLU operations:</p>
@@ -116,8 +122,8 @@ preferences and schedules explicit. It can show independent task effects and
 per-state work. Its JavaScript printer demonstrates pure-function emission; the
 production JavaScript lowering remains separate. Automatic placement across hosts
 and graphs is future work. IR simplification grants no algebraic proof authority.</p>
-<p><a href="https://github.com/siliconjungle/ink-lang/blob/fba4c054b030048eb957517bd7b67803d05eb69f/docs/circuit-target.md">Circuit format, checking and host API</a> ·
-<a href="https://github.com/siliconjungle/ink-lang/blob/fba4c054b030048eb957517bd7b67803d05eb69f/docs/mid-level-ir.md">Mid-level IR and supported passes</a>.</p>
+<p><a href="https://github.com/siliconjungle/ink-lang/blob/5244c9172da1263fec075cdd0ca5e31722ed9a3e/docs/circuit-target.md">Circuit format, checking and host API</a> ·
+<a href="https://github.com/siliconjungle/ink-lang/blob/5244c9172da1263fec075cdd0ca5e31722ed9a3e/docs/mid-level-ir.md">Mid-level IR and supported passes</a>.</p>
 </div></section>
 <section class="chapter" id="a-small-example" aria-labelledby="title-a-small-example"><h2 id="title-a-small-example">A small example</h2><div class="prose"><p>A table, a derived total and an atomic update:</p>
 <div class="code-panel"><button type="button" class="copy" aria-label="Copy Ink · supported syntax example" data-copy="code-6">copy</button><pre tabindex="0" aria-label="Ink · supported syntax example"><code id="code-6"><span class="tok-keyword">module</span> prices;
@@ -196,7 +202,7 @@ console.<span class="tok-function">log</span>(<span class="tok-function">total</
 <span class="tok-keyword">const</span> result <span class="tok-operator">=</span> <span class="tok-function">callOwned</span>(<span class="tok-string">'mark_received'</span>, [documents.<span class="tok-function">fromJS</span>(input)]);
 <span class="tok-keyword">if</span> (<span class="tok-type">Object</span>.<span class="tok-function">hasOwn</span>(result, <span class="tok-string">'Ok'</span>)) console.<span class="tok-function">log</span>(documents.<span class="tok-function">toJS</span>(result.<span class="tok-constant">Ok</span>));
 <span class="tok-comment">// {received: true, title: 'hello', unknown: {items: [true, null, 3]}}</span></code></pre></div><p>These adapters run only when a JavaScript host calls them. Native Rust and Rust/Wasm execution, source types and wire formats are unchanged; existing calls acquire no implicit conversion. Containers are detached. Cycles, getters, undefined, functions, class instances and sparse arrays reject rather than being silently coerced. Inputs must be stable plain data; Proxy traps are not sandboxed.</p>
-<p>Finite Numbers and BigInts can enter this boundary. On return, the default Number policy rejects overflow or decimal precision loss. Use <code>toJS(value, {numbers: &#39;bigint&#39;})</code> for exact integers, or <code>{numbers: &#39;string&#39;}</code> to retain every numeric token as a string. JSON has no separate BigInt tag, and ordinary JavaScript objects need not preserve JSON member order or number spelling. The <a href="https://github.com/siliconjungle/ink-lang/blob/fba4c054b030048eb957517bd7b67803d05eb69f/docs/json-and-portable-values.md#plain-objects-at-the-javascript-boundary">complete boundary contract</a> covers accepted properties and resource limits.</p>
+<p>Finite Numbers and BigInts can enter this boundary. On return, the default Number policy rejects overflow or decimal precision loss. Use <code>toJS(value, {numbers: &#39;bigint&#39;})</code> for exact integers, or <code>{numbers: &#39;string&#39;}</code> to retain every numeric token as a string. JSON has no separate BigInt tag, and ordinary JavaScript objects need not preserve JSON member order or number spelling. The <a href="https://github.com/siliconjungle/ink-lang/blob/5244c9172da1263fec075cdd0ca5e31722ed9a3e/docs/json-and-portable-values.md#plain-objects-at-the-javascript-boundary">complete boundary contract</a> covers accepted properties and resource limits.</p>
 <p>Text remains a separate entry point when the input really is JSON. <code>JsonCodec.parse</code> preserves exact numeric tokens; schema codecs also convert JSON into typed records and collections, rejecting invalid shapes and out-of-range numbers.</p>
 <div class="code-panel"><button type="button" class="copy" aria-label="Copy JavaScript example" data-copy="code-13">copy</button><pre tabindex="0" aria-label="JavaScript example"><code id="code-13"><span class="tok-keyword">import</span> {<span class="tok-type">JsonCodec</span>, valueCodecs, callBinary} <span class="tok-keyword">from</span> <span class="tok-string">'./documents.mjs'</span>;
 
@@ -237,27 +243,27 @@ workload measurements.</p>
 <span class="tok-keyword">const</span> requests <span class="tok-operator">=</span> valueCodecs.mark_received.arguments.<span class="tok-function">compact</span>();
 <span class="tok-keyword">const</span> request <span class="tok-operator">=</span> requests.<span class="tok-function">encodeWith</span>(w <span class="tok-operator">=&gt;</span> w.<span class="tok-function">frame</span>(() <span class="tok-operator">=&gt;</span> w.<span class="tok-function">bytes</span>(document.<span class="tok-function">subarray</span>(<span class="tok-number">1</span>))));
 <span class="tok-comment">// Both peers negotiate the exact schema identity and transport format first.</span>
-<span class="tok-keyword">const</span> reply <span class="tok-operator">=</span> <span class="tok-function">callCompact</span>(<span class="tok-string">'mark_received'</span>, request);</code></pre></div><p><a href="./json.html">Try the compiled JSON flow</a> · <a href="./documents.ink">Download the source</a> · <a href="https://github.com/siliconjungle/ink-lang/blob/fba4c054b030048eb957517bd7b67803d05eb69f/docs/json-and-portable-values.md">JSON and portable value contracts</a></p>
+<span class="tok-keyword">const</span> reply <span class="tok-operator">=</span> <span class="tok-function">callCompact</span>(<span class="tok-string">'mark_received'</span>, request);</code></pre></div><p><a href="./json.html">Try the compiled JSON flow</a> · <a href="./documents.ink">Download the source</a> · <a href="https://github.com/siliconjungle/ink-lang/blob/5244c9172da1263fec075cdd0ca5e31722ed9a3e/docs/json-and-portable-values.md">JSON and portable value contracts</a></p>
 </div></section>
 <section class="chapter" id="teach-ink-a-better-way" aria-labelledby="title-teach-ink-a-better-way"><h2 id="title-teach-ink-a-better-way">Teach Ink a better way</h2><div class="prose"><p>Algorithms, storage layouts and transformation laws live in a separate knowledge database. Ink checks a proposed optimisation&#39;s proofs against the actual program. Measurements choose among valid alternatives.</p>
 <p>Knowledge can remove intermediate collections, maintain derived results, introduce indexes, select layouts or reuse immutable values. It can also supply a new typed helper algorithm that was absent from the source: for example, replace a filtered list followed by a count with a proved ordered counting loop. The helper passes ordinary type, ownership and termination checks, and an equality proof must justify its use.</p>
 <p>A new optimisation can improve the same source when rebuilt. The compiler supplies general checking and execution machinery; the database accumulates reusable ways to use it.</p>
-<p><a href="https://github.com/siliconjungle/ink-lang/blob/fba4c054b030048eb957517bd7b67803d05eb69f/docs/database-executable-extensions.md">How database-authored algorithms work</a></p>
+<p><a href="https://github.com/siliconjungle/ink-lang/blob/5244c9172da1263fec075cdd0ca5e31722ed9a3e/docs/database-executable-extensions.md">How database-authored algorithms work</a></p>
 </div></section>
 <section class="chapter" id="plan-before-the-application-runs" aria-labelledby="title-plan-before-the-application-runs"><h2 id="title-plan-before-the-application-runs">Plan before the application runs</h2><div class="prose"><p>Search can compose a query rewrite, maintained representation, physical layout and execution route, revisiting layers while there is useful work and budget. Every step has its own checked obligations. The emitted application executes the selected plan without carrying a proof search engine.</p>
 <p>With an installed knowledge checkout:</p>
 <div class="code-panel"><button type="button" class="copy" aria-label="Copy Terminal example" data-copy="code-16">copy</button><pre tabindex="0" aria-label="Terminal example"><code id="code-16">ink compile prices.ink --optimise knowledge --target rust \
   --search-budget 16384 --state-limit 4096 --planning-seconds 3600 -o prices.rs
 ink compile prices.ink --plan prices.rs.planning.json --target rust -o replayed.rs</code></pre></div><p>The first command records the selected chain and search receipt. Frozen replay checks the proof packet without rediscovering it. More search can find better alternatives; it does not guarantee a global optimum. Ordinary selection retains the baseline without comparable lifecycle evidence. An explicitly supplied experimental work model can predict pure-call gains, subject to its separate guards.</p>
-<p><a href="https://github.com/siliconjungle/ink-lang/blob/fba4c054b030048eb957517bd7b67803d05eb69f/docs/database-planning.md">Search, planning and physical strategies</a></p>
+<p><a href="https://github.com/siliconjungle/ink-lang/blob/5244c9172da1263fec075cdd0ca5e31722ed9a3e/docs/database-planning.md">Search, planning and physical strategies</a></p>
 </div></section>
 <section class="chapter" id="learn-from-real-usage" aria-labelledby="title-learn-from-real-usage"><h2 id="title-learn-from-real-usage">Learn from real usage</h2><div class="prose"><p>Optional recording captures call frequencies, input shapes, concurrency and lifecycle phases without storing input values. Publish those immutable observations, then compile again: planning discovers compatible recordings and uses measured complete-session costs across the observed cohorts. You do not have to invent query/update weights.</p>
 <p>Proofs establish correctness. Profiles guide profitability. A past observation cannot establish a type invariant or predict every future request. Compiled resource plans can choose capacity reservations, checked final-use releases and admission credits. Runtime credit checks still handle future overload, rejecting with <code>INK_BACKPRESSURE</code> while preserving accepted-call order.</p>
-<p><a href="https://github.com/siliconjungle/ink-lang/blob/fba4c054b030048eb957517bd7b67803d05eb69f/docs/proved-usage-planning.md">Observed usage, proved properties and resources</a></p>
+<p><a href="https://github.com/siliconjungle/ink-lang/blob/5244c9172da1263fec075cdd0ca5e31722ed9a3e/docs/proved-usage-planning.md">Observed usage, proved properties and resources</a></p>
 </div></section>
 <section class="chapter" id="split-the-work-across-targets" aria-labelledby="title-split-the-work-across-targets"><h2 id="title-split-the-work-across-targets">Split the work across targets</h2><div class="prose"><p>Eligible pure pipelines can combine <strong>JavaScript, WebAssembly and WebGPU</strong>. Saved target-bound cost profiles account for startup, data transfers and repeated use. Consecutive GPU stages can keep intermediates on the device. Stateful transactions execute on the host.</p>
 <p><a href="./environment/">Try a three-stage pipeline in the editor</a>: compile and choose JavaScript or eligible WebGPU execution. The editor exports Rust source; Rust/Wasm builds and adaptive profiles use the native Ink toolchain. The checker runs in Wasm, while browser execution uses fixed target selection. Run does not perform profitability experiments.</p>
-<p><a href="https://github.com/siliconjungle/ink-lang/blob/fba4c054b030048eb957517bd7b67803d05eb69f/docs/adaptive-execution.md">How placement works</a></p>
+<p><a href="https://github.com/siliconjungle/ink-lang/blob/5244c9172da1263fec075cdd0ca5e31722ed9a3e/docs/adaptive-execution.md">How placement works</a></p>
 </div></section>
 <section class="chapter" id="one-computation-across-the-stack" aria-labelledby="title-one-computation-across-the-stack"><h2 id="title-one-computation-across-the-stack">One computation across the stack</h2><div class="prose"><p>Application logic often fetches data, decodes it, transforms it, aggregates it and then sends part of it to another execution system. Each hand-off can force a materialized collection, a copy or a separate optimisation decision. Ink&#39;s direction is to describe the connected computation with shared types and meaning, so a planner can consider those decisions together.</p>
 <p>An ordered query is an ordinary expression, and its consumer remains ordinary code:</p>
@@ -313,7 +319,7 @@ ink compile prices.ink --plan prices.rs.planning.json --target rust -o replayed.
 </tbody></table>
 </div><p>This is the stack-compression ambition: fewer independently designed execution layers and more decisions made over one connected program. It does not require every stage to run on one machine or one device. A future plan might filter at storage, transfer only surviving columns, reduce on the GPU and return a small result. The storage backend, automatic cross-host placement and evidence for such a plan still need implementation; typed host effects are available separately.</p>
 <p>Queries must not acquire permission to change ordering, float behavior, errors, events or transaction visibility merely because another placement is faster. A GPU scan also pays for upload, dispatch and readback; an indexed CPU lookup can be cheaper. Keeping intermediates resident can change that balance. Passing a device conformance test establishes tested agreement, while profitability needs separate measurements.</p>
-<p><a href="./environment/?example=queries">Try the query example</a> · <a href="https://github.com/siliconjungle/ink-lang/blob/fba4c054b030048eb957517bd7b67803d05eb69f/docs/query-expressions.md">Exact query contract</a> · <a href="https://github.com/siliconjungle/ink-lang/blob/fba4c054b030048eb957517bd7b67803d05eb69f/docs/optimisation-language-programme.md">Implementation programme</a></p>
+<p><a href="./environment/?example=queries">Try the query example</a> · <a href="https://github.com/siliconjungle/ink-lang/blob/5244c9172da1263fec075cdd0ca5e31722ed9a3e/docs/query-expressions.md">Exact query contract</a> · <a href="https://github.com/siliconjungle/ink-lang/blob/5244c9172da1263fec075cdd0ca5e31722ed9a3e/docs/optimisation-language-programme.md">Implementation programme</a></p>
 </div></section>
 <section class="chapter" id="infer-facts-and-prepare-repeated-work" aria-labelledby="title-infer-facts-and-prepare-repeated-work"><h2 id="title-infer-facts-and-prepare-repeated-work">Infer facts and prepare repeated work</h2><div class="prose"><p>Three complementary investigations guide further optimisation: Handwired&#39;s compact
 exact circuits, Freerange&#39;s inferred numeric requirements and Pretext&#39;s separation
@@ -335,8 +341,8 @@ segmentation and checked narrower implementations or guarded fallbacks still nee
 equalities from excluded values and comparisons between ranges. Each proposed
 replacement receives an independently checked proof before database publication.
 General call summaries, backward requirements and floating-point inference remain
-open. <a href="https://github.com/siliconjungle/ink-lang/blob/fba4c054b030048eb957517bd7b67803d05eb69f/docs/conditional-word-facts.md">Implementation and measured scope</a>.</p>
-<p><a href="https://github.com/siliconjungle/ink-lang/blob/fba4c054b030048eb957517bd7b67803d05eb69f/docs/chenglou-optimisation-programme.md#delivery-checklist">Three-project delivery checklist and acceptance criteria</a> · <a href="./performance.html#matched-handwired-searches">Measured search scope</a></p>
+open. <a href="https://github.com/siliconjungle/ink-lang/blob/5244c9172da1263fec075cdd0ca5e31722ed9a3e/docs/conditional-word-facts.md">Implementation and measured scope</a>.</p>
+<p><a href="https://github.com/siliconjungle/ink-lang/blob/5244c9172da1263fec075cdd0ca5e31722ed9a3e/docs/chenglou-optimisation-programme.md#delivery-checklist">Three-project delivery checklist and acceptance criteria</a> · <a href="./performance.html#matched-handwired-searches">Measured search scope</a></p>
 </div></section>
 <section class="chapter" id="authored-code-with-explicit-learning" aria-labelledby="title-authored-code-with-explicit-learning"><h2 id="title-authored-code-with-explicit-learning">Authored code with explicit learning</h2><div class="prose"><p>The current CLI accepts <code>trainable state</code>, <code>adaptive fn</code> / <code>adaptive query</code> and
 <code>learn change</code>. Ordinary code can use a contextual model, then pass its suggestion
@@ -359,7 +365,7 @@ differentiation now propagates through supported pure helpers, structured state
 and bounded loops. Authored reverse graphs and neural libraries are also available;
 source reverse differentiation now supports dynamic parameter lists and structured
 context. Broader source/contract transport, device tape training and automatic
-large-graph specialization remain open. The markers grant no approximation or optimisation authority. <a href="https://github.com/siliconjungle/ink-lang/blob/fba4c054b030048eb957517bd7b67803d05eb69f/docs/adaptive-learning.md">Training syntax,
+large-graph specialization remain open. The markers grant no approximation or optimisation authority. <a href="https://github.com/siliconjungle/ink-lang/blob/5244c9172da1263fec075cdd0ca5e31722ed9a3e/docs/adaptive-learning.md">Training syntax,
 constraints and tested scope</a>.</p>
 <p>Initial numeric preparation also shares invariant tables inside one invocation.
 The large measured case wins substantially; a small case loses. Neither this nor
@@ -392,7 +398,7 @@ general graph/tape specialization and physical-layout migration need further
 implementation and proofs.</p>
 <p><a href="./adaptive-structure.ink">Complete CLI example</a> ·
 <a href="./adaptive-structure-training.json">Training observations</a> ·
-<a href="https://github.com/siliconjungle/ink-lang/blob/fba4c054b030048eb957517bd7b67803d05eb69f/docs/frozen-structural-specialization.md">Proof domain and limits</a>.
+<a href="https://github.com/siliconjungle/ink-lang/blob/5244c9172da1263fec075cdd0ca5e31722ed9a3e/docs/frozen-structural-specialization.md">Proof domain and limits</a>.
 This explicit build request does not establish a profitable automatic choice.</p>
 </div></section>
 <section class="chapter" id="compile-frozen-numeric-structure" aria-labelledby="title-compile-frozen-numeric-structure"><h2 id="title-compile-frozen-numeric-structure">Compile frozen numeric structure</h2><div class="prose"><p>The latest CLI can also specialize frozen F32 coefficients inside records and
@@ -445,7 +451,7 @@ into exact constants, including this example&#39;s instruction counter. Runtime 
 weights and target workloads stay live. Every proposed numerical result and complete
 action rewrite still passes the ordinary checker. Trained artifacts also retain one
 checked proof package, with a bound local reference in the generated descriptor.</p>
-<p><a href="https://github.com/siliconjungle/ink-lang/blob/fba4c054b030048eb957517bd7b67803d05eb69f/docs/learned-programs.md">Scoring API, proof boundary and runnable examples</a>.</p>
+<p><a href="https://github.com/siliconjungle/ink-lang/blob/5244c9172da1263fec075cdd0ca5e31722ed9a3e/docs/learned-programs.md">Scoring API, proof boundary and runnable examples</a>.</p>
 </div></section>
 <section class="chapter" id="check-whole-neural-computations" aria-labelledby="title-check-whole-neural-computations"><h2 id="title-check-whole-neural-computations">Check whole neural computations</h2><div class="prose"><p>The current CLI can export a complete mathematical model of the staged neural
 example: 244 parameters, six actions, mutable optimizer/control state and frozen
@@ -456,7 +462,7 @@ transport limits.</p>
 learned representations and profitable device choices still need their own proofs
 and measurements. The change passed 480 core tests across all 80 integration
 targets; three retained source-bound compiled artifacts also replay with it.</p>
-<p><a href="https://github.com/siliconjungle/ink-lang/blob/fba4c054b030048eb957517bd7b67803d05eb69f/docs/modular-action-projection.md">Whole neural computation model and limits</a> ·
+<p><a href="https://github.com/siliconjungle/ink-lang/blob/5244c9172da1263fec075cdd0ca5e31722ed9a3e/docs/modular-action-projection.md">Whole neural computation model and limits</a> ·
 <a href="https://github.com/siliconjungle/ink-lang/blob/1f5e4e2d1e9582254ce9791e5257094dfd27af69/reports/modular-action-projection-2026-10-17/README.md">Complete model and validation report</a>.
 This describes the current CLI; the embedded browser editor retains its separately
 pinned distribution.</p>
@@ -472,7 +478,7 @@ events, rollback and portable checkpoints retain their contracts.</p>
 <p>This is an ordinary source/proof transformation using the existing syntax, with
 no special neural instruction. Automatic selection still requires performance
 evidence. The embedded browser editor retains its separately pinned distribution.</p>
-<p><a href="https://github.com/siliconjungle/ink-lang/blob/fba4c054b030048eb957517bd7b67803d05eb69f/docs/fold-state-projection.md">Source example, proof contract and limits</a> ·
+<p><a href="https://github.com/siliconjungle/ink-lang/blob/5244c9172da1263fec075cdd0ca5e31722ed9a3e/docs/fold-state-projection.md">Source example, proof contract and limits</a> ·
 <a href="./performance.html#owned-graph-state-projection">Measurements and complete validation</a>.</p>
 <p>Pure JavaScript numeric code also emits finite F32 constants directly, preserving
 their exact values and every arithmetic rounding point. The latest checker
@@ -501,7 +507,7 @@ also matches. The aligned standalone core passes 503 tests. This is explicit
 proposal generation: automatic discovery, measured profitable selection and
 learned representation choice remain further work. This describes the current
 CLI; the browser editor retains its separate pin.</p>
-<p><a href="https://github.com/siliconjungle/ink-lang/blob/fba4c054b030048eb957517bd7b67803d05eb69f/docs/modular-action-projection.md#generate-a-guard-and-fallback">Function proof contract and limits</a> ·
+<p><a href="https://github.com/siliconjungle/ink-lang/blob/5244c9172da1263fec075cdd0ca5e31722ed9a3e/docs/modular-action-projection.md#generate-a-guard-and-fallback">Function proof contract and limits</a> ·
 <a href="https://github.com/siliconjungle/ink-lang/blob/6f3eb8f59277ed856742f55070219dcdbbf0938e/reports/guarded-function-specialization-2026-10-17/README.md">Complete source, proof and validation evidence</a>.</p>
 <p><code>--prefix-plan build/projection.plan.json</code> composes an earlier checked plan before
 guard generation; the final replay retains every proof step. This enables
@@ -560,11 +566,11 @@ a separate pure control actually runs on WebGPU. General graph/tape compilation,
 long generated computations and learned device choices remain open. This is a
 verification-capacity improvement, with no new serving-speed measurement.</p>
 <p><a href="https://github.com/siliconjungle/ink-lang/blob/5fe4eb6a962b0ff7d4a9e8734796a612ca17e4b4/examples/frozen-parameters.ink">Run the configured model</a> ·
-<a href="https://github.com/siliconjungle/ink-lang/blob/fba4c054b030048eb957517bd7b67803d05eb69f/docs/factored-literal-proofs.md">Factored proofs and build commands</a> ·
+<a href="https://github.com/siliconjungle/ink-lang/blob/5244c9172da1263fec075cdd0ca5e31722ed9a3e/docs/factored-literal-proofs.md">Factored proofs and build commands</a> ·
 <a href="https://github.com/siliconjungle/ink-lang/blob/5fe4eb6a962b0ff7d4a9e8734796a612ca17e4b4/reports/factored-literal-proofs-2026-10-16/README.md">Retained source checks, package costs and browser replays</a>.</p>
 <p><a href="https://github.com/siliconjungle/ink-lang/blob/10704024e2491ac421902853ab5cd43e14d9aa9a/examples/frozen-program.ink">Complete operation-sequence example</a> ·
 <a href="./performance.html#frozen-program-with-live-weights">Measurements, costs and source checks</a> ·
-<a href="https://github.com/siliconjungle/ink-lang/blob/fba4c054b030048eb957517bd7b67803d05eb69f/docs/frozen-structural-specialization.md#compile-a-frozen-program-while-weights-remain-trainable">Proof domain and remaining limits</a>.</p>
+<a href="https://github.com/siliconjungle/ink-lang/blob/5244c9172da1263fec075cdd0ca5e31722ed9a3e/docs/frozen-structural-specialization.md#compile-a-frozen-program-while-weights-remain-trainable">Proof domain and remaining limits</a>.</p>
 <h3>Longer frozen programs</h3>
 <p>Explicit specialization now compiles 32-, 128- and 512-operation programs while their
 weights and live application state keep updating. Typed helpers share repeated
@@ -600,8 +606,8 @@ processes measure 1.84× faster complete GPU calls. Single scalar requests still
 strongly favor CPU/JavaScript; batching and residency need their own measurements.
 No automatic profitable placement follows from GPU eligibility.
 <a href="https://github.com/siliconjungle/ink-lang/blob/43648be78625e60b1dc3022f74b551aabc6cd556/reports/scalar-gpu-stages-2026-10-16/README.md">Device checks, timings and clean-source shader images</a>.</p>
-<p><a href="https://github.com/siliconjungle/ink-lang/blob/fba4c054b030048eb957517bd7b67803d05eb69f/docs/frozen-composition.md">Compile the longer program</a> ·
-<a href="./performance.html#longer-frozen-programs">Measurements and startup costs</a> ·
+<p><a href="https://github.com/siliconjungle/ink-lang/blob/5244c9172da1263fec075cdd0ca5e31722ed9a3e/docs/frozen-composition.md">Compile the longer program</a> ·
+<a href="./performance.html#frozen-program-with-live-weights">Measurements and startup costs</a> ·
 <a href="https://github.com/siliconjungle/ink-lang/blob/fc714b545d1fc56896d397d96dc8b20095278ddb/reports/parametric-prefix-proofs-2026-10-16/README.md">Exact prefix proofs, source checks and browser histories</a>.</p>
 </div></section>
 <section class="chapter" id="give-the-planner-an-authored-goal" aria-labelledby="title-give-the-planner-an-authored-goal"><h2 id="title-give-the-planner-an-authored-goal">Give the planner an authored goal</h2><div class="prose"><p>The CLI and adaptive host can now rank already checked compiled variants using
@@ -625,7 +631,7 @@ comparisons need their goal identities.</p>
 search does not yet learn its objective automatically, and a model&#39;s score is not a
 certified prediction. Binary64 goal code uses CPU fallback on GPU hosts.</p>
 <p><a href="./programmable-objective.ink">Complete source example</a> ·
-<a href="https://github.com/siliconjungle/ink-lang/blob/fba4c054b030048eb957517bd7b67803d05eb69f/docs/programmable-objectives.md">Host APIs, offline command and limits</a>.
+<a href="https://github.com/siliconjungle/ink-lang/blob/5244c9172da1263fec075cdd0ca5e31722ed9a3e/docs/programmable-objectives.md">Host APIs, offline command and limits</a>.
 This feature is available through the current CLI, ahead of the embedded playground.</p>
 </div></section>
 <section class="chapter" id="guide-compiler-search-with-a-learned-policy" aria-labelledby="title-guide-compiler-search-with-a-learned-policy"><h2 id="title-guide-compiler-search-with-a-learned-policy">Guide compiler search with a learned policy</h2><div class="prose"><p>An Ink model can now order the compiled planner&#39;s search frontier using the
@@ -643,7 +649,7 @@ back to ordinary frontier ordering. Inner semantic search, recipe scheduling and
 broader learned optimization remain further work.</p>
 <p><a href="./search-policy.ink">Complete CLI policy and training example</a> ·
 <a href="./search-context.json">Initial example context</a> ·
-<a href="https://github.com/siliconjungle/ink-lang/blob/fba4c054b030048eb957517bd7b67803d05eb69f/docs/learned-search.md">Options, replay, budgets and validation</a>.
+<a href="https://github.com/siliconjungle/ink-lang/blob/5244c9172da1263fec075cdd0ca5e31722ed9a3e/docs/learned-search.md">Options, replay, budgets and validation</a>.
 This CLI feature is ahead of the embedded playground.</p>
 </div></section>
 <section class="chapter" id="train-through-authored-computation" aria-labelledby="title-train-through-authored-computation"><h2 id="title-train-through-authored-computation">Train through authored computation</h2><div class="prose"><p>An application-wide objective can use the complete explicit context and evaluate
@@ -655,7 +661,7 @@ GPU execution. Relevant state enters through explicit arguments; the author
 chooses which parameters may change and which constraints must hold. Forward full
 gradients support up to 32 F32/F64 coordinates in one precision. Source reverse differentiation supports
 larger admitted F32/F64 parameter shapes in the objective&#39;s precision, and explicit
-reverse graphs remain available. <a href="https://github.com/siliconjungle/ink-lang/blob/fba4c054b030048eb957517bd7b67803d05eb69f/docs/differentiable-computation.md">Current interfaces and scope</a>.</p>
+reverse graphs remain available. <a href="https://github.com/siliconjungle/ink-lang/blob/5244c9172da1263fec075cdd0ca5e31722ed9a3e/docs/differentiable-computation.md">Current interfaces and scope</a>.</p>
 <p>A trainable field identifies what learning may change. The objective can run that
 model through authored simulation, layout or generation code and measure the final
 outcome. Ink now generates gradients through the admitted pure computation:</p>
@@ -669,7 +675,7 @@ cotangents. The result preserves the parameter shape or returns an error.
 results, events and exact checkpoints across compiled targets and browser hosts;
 its tape runs on the CPU. This is a capability check, with measured speed and device
 training still to do. <a href="./source-reverse-learning.ink">Complete CLI example</a> ·
-<a href="https://github.com/siliconjungle/ink-lang/blob/fba4c054b030048eb957517bd7b67803d05eb69f/docs/source-reverse-differentiation.md">Interfaces, ownership and assurance scope</a>.</p>
+<a href="https://github.com/siliconjungle/ink-lang/blob/5244c9172da1263fec075cdd0ca5e31722ed9a3e/docs/source-reverse-differentiation.md">Interfaces, ownership and assurance scope</a>.</p>
 <p>The <a href="https://github.com/siliconjungle/ink-lang/blob/15d360d477158a0da314776279724018f759c928/examples/differentiable-world.ink">world/controller example</a>
 propagates gradients through twelve feedback-controlled physics steps. Two training
 contexts improve from loss 1 to about .039 after 200 updates; a held-out context
@@ -684,7 +690,7 @@ behaviour. Training observations grant no optimization proof authority.</p>
 <p>Supported arithmetic keeps its authored forward path; generated F32 derivative
 formulas describe a real arithmetic lift, not derivatives of IEEE rounding. Hard
 collisions, discrete switches and singularities need explicit policies and can
-still give unhelpful gradients. <a href="https://github.com/siliconjungle/ink-lang/blob/fba4c054b030048eb957517bd7b67803d05eb69f/docs/differentiable-computation.md">Interfaces, contracts and limits</a>.</p>
+still give unhelpful gradients. <a href="https://github.com/siliconjungle/ink-lang/blob/5244c9172da1263fec075cdd0ca5e31722ed9a3e/docs/differentiable-computation.md">Interfaces, contracts and limits</a>.</p>
 <p>Full gradients now carry all basis directions through one primal execution.
 Each tangent lane keeps its scalar operation order. Generic JavaScript local
 scalar-record storage and native F32 carrier bookkeeping reduce temporary work
@@ -694,7 +700,7 @@ equations compare batched and separate directions on specific nonlinear kernels.
 They strengthen concrete checks without proving the whole AD transform or backend. <a href="./performance.html#automatic-derivatives-and-prepared-context">Performance controls</a>.</p>
 <p>Unsigned inference now also crosses bounded helper-call graphs. Two new database
 laws replay exact definition contexts and bit-vector proofs; changed callees
-invalidate their summaries. <a href="https://github.com/siliconjungle/ink-lang/blob/fba4c054b030048eb957517bd7b67803d05eb69f/docs/interprocedural-word-facts.md">Source-bound call facts</a>.</p>
+invalidate their summaries. <a href="https://github.com/siliconjungle/ink-lang/blob/5244c9172da1263fec075cdd0ca5e31722ed9a3e/docs/interprocedural-word-facts.md">Source-bound call facts</a>.</p>
 </div></section>
 <section class="chapter" id="reuse-prepared-computation" aria-labelledby="title-reuse-prepared-computation"><h2 id="title-reuse-prepared-computation">Reuse prepared computation</h2><div class="prose"><p>A <code>keep</code> can describe a derived structure as well as a scalar. The current CLI
 retains immutable records, lists, strings and recursive values on JavaScript,
@@ -730,7 +736,7 @@ can lose; the measured training-only workload regresses about 24%. An explicit
 keep does not guarantee a profitable lifecycle. Automatic cost-aware staging and general GPU training remain open; explicit
 static reverse requests and bounded frozen specialization have their own admitted domains. The pinned playground can
 compile the syntax above but predates this structured retention implementation.</p>
-<p><a href="https://github.com/siliconjungle/ink-lang/blob/fba4c054b030048eb957517bd7b67803d05eb69f/docs/structured-preparation.md">Mechanism and ownership</a> · <a href="https://github.com/siliconjungle/ink-lang/blob/fcbdfefe18f7d2fef11ceb50798d824a428ba805/examples/prepared-neural.ink">Runnable neural example</a> · <a href="./performance.html#structured-preparation-lifecycle">Gains and regressions</a>.</p>
+<p><a href="https://github.com/siliconjungle/ink-lang/blob/5244c9172da1263fec075cdd0ca5e31722ed9a3e/docs/structured-preparation.md">Mechanism and ownership</a> · <a href="https://github.com/siliconjungle/ink-lang/blob/fcbdfefe18f7d2fef11ceb50798d824a428ba805/examples/prepared-neural.ink">Runnable neural example</a> · <a href="./performance.html#structured-preparation-lifecycle">Gains and regressions</a>.</p>
 <p>The current CLI also accepts an explicitly kept default for a mutable value cell.
 For example, <code>keep Seed:List&lt;u32&gt;=[2,3];</code> can initialize
 <code>trainable state Model:List&lt;u32&gt;=Seed;</code>. Its transitive dependencies must contain
@@ -744,7 +750,7 @@ checkpoint identity, while complete trained logical state and call results agree
 The pinned playground predates this initializer extension; these are current CLI
 capabilities. Explicit freezing is additionally checked through compiled startup,
 inference, writer withdrawal and restore.</p>
-<p><a href="https://github.com/siliconjungle/ink-lang/blob/fba4c054b030048eb957517bd7b67803d05eb69f/docs/prepared-initializers.md">Default preparation and ownership</a> · <a href="https://github.com/siliconjungle/ink-lang/blob/f1f1f57ea1307226b1731fa8cbb208e9b925c86a/examples/staged-neural.ink">Complete staged model</a> · <a href="https://github.com/siliconjungle/ink-lang/blob/f1f1f57ea1307226b1731fa8cbb208e9b925c86a/reports/prepared-initializers-2026-10-16/README.md">Retained lifecycle evidence</a>.</p>
+<p><a href="https://github.com/siliconjungle/ink-lang/blob/5244c9172da1263fec075cdd0ca5e31722ed9a3e/docs/prepared-initializers.md">Default preparation and ownership</a> · <a href="https://github.com/siliconjungle/ink-lang/blob/f1f1f57ea1307226b1731fa8cbb208e9b925c86a/examples/staged-neural.ink">Complete staged model</a> · <a href="https://github.com/siliconjungle/ink-lang/blob/f1f1f57ea1307226b1731fa8cbb208e9b925c86a/reports/prepared-initializers-2026-10-16/README.md">Retained lifecycle evidence</a>.</p>
 </div></section>
 <section class="chapter" id="prepare-a-model-and-learn-through-it" aria-labelledby="title-prepare-a-model-and-learn-through-it"><h2 id="title-prepare-a-model-and-learn-through-it">Prepare a model and learn through it</h2><div class="prose"><p>The CLI now includes ordinary <code>std:autodiff</code>, <code>std:neural</code> and <code>std:learning</code>
 libraries. A ReGLU network can be prepared once, then evaluated and differentiated
@@ -764,7 +770,7 @@ and stopping at zero cotangents are explicit policies; none supplies an
 approximation or convergence proof. The F32 optimizer differs from Handwired&#39;s
 binary64 moment arithmetic.</p>
 <p>This delivers a prepared graph interface, not automatic reverse differentiation
-of every source program. <a href="https://github.com/siliconjungle/ink-lang/blob/fba4c054b030048eb957517bd7b67803d05eb69f/docs/reverse-learning.md">Interfaces, runnable example and assurance scope</a>
+of every source program. <a href="https://github.com/siliconjungle/ink-lang/blob/5244c9172da1263fec075cdd0ca5e31722ed9a3e/docs/reverse-learning.md">Interfaces, runnable example and assurance scope</a>
 · <a href="./performance.html#prepared-reverse-models">Matched performance and remaining gaps</a>.
 The pinned playground remains behind these new CLI libraries.</p>
 <p>The current JavaScript host can also prepare a pure call across helper boundaries.
@@ -776,7 +782,7 @@ results detach, and thrown failures retry. No new Ink keyword is needed.</p>
 <p>This applies preparation to the full helper computation, with a bounded private
 call graph, rather than requiring an application to flatten its source. It is an
 explicit pure-call capability; stateful learning actions do not silently adopt it.
-<a href="https://github.com/siliconjungle/ink-lang/blob/fba4c054b030048eb957517bd7b67803d05eb69f/docs/prepared-helpers.md">Source and boundaries</a> · <a href="https://github.com/siliconjungle/ink-lang/blob/3855acdb81c2575c4ffa9c36983359b2cd7f590b/examples/prepared-network.ink">Runnable pure model</a> · <a href="./performance.html#pure-helper-preparation">Measured gains and costs</a>.</p>
+<a href="https://github.com/siliconjungle/ink-lang/blob/5244c9172da1263fec075cdd0ca5e31722ed9a3e/docs/prepared-helpers.md">Source and boundaries</a> · <a href="https://github.com/siliconjungle/ink-lang/blob/3855acdb81c2575c4ffa9c36983359b2cd7f590b/examples/prepared-network.ink">Runnable pure model</a> · <a href="./performance.html#pure-helper-preparation">Measured gains and costs</a>.</p>
 <p>Programmers control training through ordinary logic. A checked two-learner example
 uses one model&#39;s loss to choose another model&#39;s rate, invokes its training action,
 and supports explicit pause and step budgets. Nested actions share rollback of
@@ -794,7 +800,7 @@ An explicit build stage packages that complete state for adaptive deployment, or
 explicitly freezes selected roots and withdraws their writers. Automatic arithmetic/graph
 specialization, trained implementation selection, parallel worker promotion
 and device training remain open. These phases share the full objective and optimizer lineage.
-<a href="https://github.com/siliconjungle/ink-lang/blob/fba4c054b030048eb957517bd7b67803d05eb69f/docs/learning-lifecycle.md">Lifecycle contract and implementation status</a>.</p>
+<a href="https://github.com/siliconjungle/ink-lang/blob/5244c9172da1263fec075cdd0ca5e31722ed9a3e/docs/learning-lifecycle.md">Lifecycle contract and implementation status</a>.</p>
 <div class="code-panel"><button type="button" class="copy" aria-label="Copy Terminal example" data-copy="code-31">copy</button><pre tabindex="0" aria-label="Terminal example"><code id="code-31">ink build-model examples/adaptive-layout.ink examples/adaptive-layout-training.json \
     --target javascript -o build/fitted-layout
 ink verify-model build/fitted-layout --replay</code></pre></div><p>The build captures the checked source and explicit trace, executes authored learning
@@ -803,7 +809,7 @@ include JavaScript, native, Rust projects, Wasm and mixed GPU modules. Runtime l
 stays enabled; existing durable stores retain their newer state. Verification binds
 the package&#39;s inputs and files, with optional reference training replay. It establishes
 neither artifact authenticity nor compiler correctness.
-<a href="https://github.com/siliconjungle/ink-lang/blob/fba4c054b030048eb957517bd7b67803d05eb69f/docs/trained-builds.md">Build-stage training, startup interfaces and limits</a>.</p>
+<a href="https://github.com/siliconjungle/ink-lang/blob/5244c9172da1263fec075cdd0ca5e31722ed9a3e/docs/trained-builds.md">Build-stage training, startup interfaces and limits</a>.</p>
 <p>Freeze only when the application wants to remove those degrees of freedom:</p>
 <div class="code-panel"><button type="button" class="copy" aria-label="Copy Terminal example" data-copy="code-32">copy</button><pre tabindex="0" aria-label="Terminal example"><code id="code-32">ink build-model examples/adaptive-layout.ink examples/adaptive-layout-training.json \
     --freeze --target javascript -o build/frozen-layout
@@ -815,7 +821,7 @@ to the fixed rows, and artifact verification replays the full restriction even i
 someone recomputes file hashes. The complete optimizer/control state, pending events
 and commit version survive under a new source identity. These bindings expose
 constant facts to the proof system; they do not yet establish faster neural inference.
-<a href="https://github.com/siliconjungle/ink-lang/blob/fba4c054b030048eb957517bd7b67803d05eb69f/docs/frozen-state.md">Immutable state, proof scope and limits</a>.</p>
+<a href="https://github.com/siliconjungle/ink-lang/blob/5244c9172da1263fec075cdd0ca5e31722ed9a3e/docs/frozen-state.md">Immutable state, proof scope and limits</a>.</p>
 <p>A continuous learner remains ordinary source logic. The application can pause a
 session, change its budget or cadence, advance a candidate, publish it, cancel it
 without dropping observations, or explicitly discard bad feedback. Candidate
@@ -824,7 +830,7 @@ model. Tests compare 39 lifecycle cases across targets and four compiled durable
 histories against exact reference checkpoints, including storage failures before
 and after publication. This is a cooperative CPU-host service; one synchronous
 work turn still blocks its event loop until it returns.
-<a href="https://github.com/siliconjungle/ink-lang/blob/fba4c054b030048eb957517bd7b67803d05eb69f/docs/continuous-learning.md">Runnable service, contracts and limitations</a>.</p>
+<a href="https://github.com/siliconjungle/ink-lang/blob/5244c9172da1263fec075cdd0ca5e31722ed9a3e/docs/continuous-learning.md">Runnable service, contracts and limitations</a>.</p>
 <p>The application author owns the goal, reward, relevant context, permitted changes
 and invariants. Ink has no built-in engagement or other product objective.
 Differentiable objectives use source gradients or prepared reverse graphs;
@@ -836,7 +842,7 @@ transactional rollback. Its two designed training contexts reach about 98.7%
 preferred-action probability; this establishes neither generalization nor a runtime
 speedup. Sampling and score arithmetic have explicit F32 limits; policy training
 runs on CPU hosts.
-<a href="https://github.com/siliconjungle/ink-lang/blob/fba4c054b030048eb957517bd7b67803d05eb69f/docs/policy-learning.md">Authored rewards, contracts and evidence</a>.</p>
+<a href="https://github.com/siliconjungle/ink-lang/blob/5244c9172da1263fec075cdd0ca5e31722ed9a3e/docs/policy-learning.md">Authored rewards, contracts and evidence</a>.</p>
 </div></section>
 <section class="chapter" id="see-what-growing-knowledge-changes" aria-labelledby="title-see-what-growing-knowledge-changes"><h2 id="title-see-what-growing-knowledge-changes">See what growing knowledge changes</h2><div class="prose"><p>Two different improvements matter: finding a better algorithm and executing the chosen algorithm with less overhead. Ink measures them separately.</p>
 <p><img src="./proof-growth.svg" alt="Execution gains and regressions as reusable proof families grow"></p>
@@ -850,7 +856,7 @@ are not selected compiler implementations and do not establish an overall speed
 win. An explicit shared Boolean-circuit mode now reduces proof-generation cost;
 48 bounded tagged-word equations replay through the normal checker. Existing
 certificates retain their original circuit mode and bytes.</p>
-<p><a href="https://github.com/siliconjungle/ink-lang/blob/fba4c054b030048eb957517bd7b67803d05eb69f/docs/shared-bit-circuits.md">Versioned circuit scope, evidence and limits</a></p>
+<p><a href="https://github.com/siliconjungle/ink-lang/blob/5244c9172da1263fec075cdd0ca5e31722ed9a3e/docs/shared-bit-circuits.md">Versioned circuit scope, evidence and limits</a></p>
 </div></section>
 <section class="chapter" id="binary64-across-compiled-boundaries" aria-labelledby="title-binary64-across-compiled-boundaries"><h2 id="title-binary64-across-compiled-boundaries">Binary64 across compiled boundaries</h2><div class="prose"><p>The current CLI supports explicit <code>f64</code> computation, ordinary/trainable state,
 events, keeps and portable checkpoints across Rust, JavaScript and Rust-Wasm.
@@ -875,7 +881,7 @@ supports F32/F64 in the objective&#39;s precision; neural/Adam library interface
 precision groundwork for Pretext, not complete text preparation/shaping, GPU
 binary64, automatic application-wide differentiation or a speedup claim. This
 CLI feature is ahead of the browser editor&#39;s separately pinned compiler.</p>
-<p><a href="https://github.com/siliconjungle/ink-lang/blob/fba4c054b030048eb957517bd7b67803d05eb69f/docs/binary64.md">Syntax, semantics and limits</a> · <a href="https://github.com/siliconjungle/ink-lang/blob/a9d33ae9f72e9af0679eff782fc5922e381b852f/reports/binary64-2026-10-16/README.md">Retained sources and validation</a>.</p>
+<p><a href="https://github.com/siliconjungle/ink-lang/blob/5244c9172da1263fec075cdd0ca5e31722ed9a3e/docs/binary64.md">Syntax, semantics and limits</a> · <a href="https://github.com/siliconjungle/ink-lang/blob/a9d33ae9f72e9af0679eff782fc5922e381b852f/reports/binary64-2026-10-16/README.md">Retained sources and validation</a>.</p>
 </div></section>
 <section class="chapter" id="what-runs-today" aria-labelledby="title-what-runs-today"><h2 id="title-what-runs-today">What runs today</h2><div class="prose"><p>The CLI also exposes <code>std:prepared_text</code>: ordinary Ink algorithms for Pretext&#39;s
 simple prepared line walkers. Immutable measured facts are separate from changing
@@ -886,7 +892,7 @@ resizes, edits, cursor continuation, rollback and restore. The simple module
 rejects complex break kinds. Font measurement, segmentation and
 upstream speed parity remain open; the first diagnostic still shows a substantial
 gap to Pretext&#39;s direct loop. This CLI library is ahead of the browser compiler.
-<a href="https://github.com/siliconjungle/ink-lang/blob/fba4c054b030048eb957517bd7b67803d05eb69f/docs/prepared-text.md">Interfaces, evidence and scope</a>.</p>
+<a href="https://github.com/siliconjungle/ink-lang/blob/5244c9172da1263fec075cdd0ca5e31722ed9a3e/docs/prepared-text.md">Interfaces, evidence and scope</a>.</p>
 <p>The current CLI also adds <code>std:prepared_complex_text</code> for soft hyphens, tabs,
 preserved spaces, objects, unbroken boundaries and rich-inline geometry. Explicit
 numerical engine profiles remain separate from measured text facts. Its
@@ -895,7 +901,7 @@ histories check edits, resizes, failed updates, events and recovery across compi
 targets. Text geometry stays on CPU hosts, with a separate numeric device control.
 This extends fidelity; the substantial speed gap to Pretext still needs work.
 <a href="./prepared-complex-text.ink">Complex CLI source example</a> ·
-<a href="https://github.com/siliconjungle/ink-lang/blob/fba4c054b030048eb957517bd7b67803d05eb69f/docs/prepared-text.md">Data, profiles, budgets and validation</a>.
+<a href="https://github.com/siliconjungle/ink-lang/blob/5244c9172da1263fec075cdd0ca5e31722ed9a3e/docs/prepared-text.md">Data, profiles, budgets and validation</a>.
 The embedded browser compiler predates this module.</p>
 <p>Ink supports typed state, atomic changes, ordered events, scalar retention, generics, owned buffers, pure computation and source specifications with proved implementations and invariants. Targets include Rust, JavaScript and Rust/Wasm, plus eligible GPU work. Database knowledge supplies source algorithms, maintained queries, indexed/grouped representations and physical strategies under their individual admission contracts.</p>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Documentation table"><table>
@@ -924,10 +930,10 @@ The embedded browser compiler predates this module.</p>
 </tbody></table>
 </div><p>Ink remains a working prototype. Broad performance on unfamiliar applications, automatic live strategy switching and schema evolution are open work. The checker, codecs, lowerers and host toolchains are trusted implementations; accepted rewrite proofs do not establish end-to-end compiler correctness.</p>
 <p>The standalone <a href="https://github.com/siliconjungle/ink-environment">editor repository</a> contains the real browser compiler and execution environment. It supports single-file programs and explicit local target profiling. Linked imports, automatic external knowledge search and native Rust execution are outside that editor&#39;s current scope. Its exact compiler and package versions are linked below; language support, proof coverage and target eligibility remain distinct.</p>
-<p><a href="./reference.html">Language reference</a> · <a href="https://github.com/siliconjungle/ink-lang/blob/fba4c054b030048eb957517bd7b67803d05eb69f/STATUS.md">Implementation status</a> · <a href="https://github.com/siliconjungle/ink-lang/blob/fba4c054b030048eb957517bd7b67803d05eb69f/BENCHMARKS.md">Benchmark evidence</a></p>
+<p><a href="./reference.html">Language reference</a> · <a href="https://github.com/siliconjungle/ink-lang/blob/5244c9172da1263fec075cdd0ca5e31722ed9a3e/STATUS.md">Implementation status</a> · <a href="https://github.com/siliconjungle/ink-lang/blob/5244c9172da1263fec075cdd0ca5e31722ed9a3e/BENCHMARKS.md">Benchmark evidence</a></p>
 </div></section>
 <section class="chapter" id="open-source" aria-labelledby="title-open-source"><h2 id="title-open-source">Open source</h2><div class="prose"><p>Ink&#39;s compiler, optimisation knowledge, planner, lowerers, runtime, ABI, native support, editor, documentation site and Lean exporter are MIT licensed. Bundled dependencies, fonts and research data retain their own licences and notices.</p>
-<p><a href="./ink-license.txt">MIT license</a> · <a href="https://github.com/siliconjungle/ink-lang">Language repository</a> · <a href="https://github.com/siliconjungle/ink-environment">Editor repository</a> · <a href="https://github.com/siliconjungle/ink-lang/blob/fba4c054b030048eb957517bd7b67803d05eb69f/docs/vision.md">Design and ambitions</a></p>
+<p><a href="./ink-license.txt">MIT license</a> · <a href="https://github.com/siliconjungle/ink-lang">Language repository</a> · <a href="https://github.com/siliconjungle/ink-environment">Editor repository</a> · <a href="https://github.com/siliconjungle/ink-lang/blob/5244c9172da1263fec075cdd0ca5e31722ed9a3e/docs/vision.md">Design and ambitions</a></p>
 </div></section>
 <section class="chapter" id="keep-values-in-compiled-storage" aria-labelledby="title-keep-values-in-compiled-storage"><h2 id="title-keep-values-in-compiled-storage">Keep values in compiled storage</h2><div class="prose"><p>A compiled JavaScript module exposes typed opaque values. Capture a logical input once or decode an agreed-schema binary value, call functions with the handle, and encode the result directly for transport. The handle owns its private data and rejects foreign or mismatched types. Public materialization returns detached mutable containers.</p>
 <p>The module can retain checked type facts with its private immutable handles. This allows repeated calls to avoid equivalent type-only guards; semantic <code>requires</code> clauses remain active. These facts do not prove arbitrary JSON number grammar or unique object members. The JSON boundary keeps those validations.</p>
@@ -944,7 +950,7 @@ Knowledge supplies ordinary proofs in both directions; core checks the exact
 source codecs, and the backend preserves logical values, validation limits,
 ownership and checkpoint bytes. These layouts apply to general immutable values,
 including recursive trees and exact numbers. They require comparable lifecycle
-evidence for selection. See the <a href="https://github.com/siliconjungle/ink-lang/blob/fba4c054b030048eb957517bd7b67803d05eb69f/docs/private-sum-layouts.md">layout contract</a>.</p>
+evidence for selection. See the <a href="https://github.com/siliconjungle/ink-lang/blob/5244c9172da1263fec075cdd0ca5e31722ed9a3e/docs/private-sum-layouts.md">layout contract</a>.</p>
 <h3>Checked reader alternatives</h3>
 <p>Opaque-value codecs expose decodeFused and decodeCompactFused alternatives that
 validate while constructing private values. They preserve typed transport
@@ -956,7 +962,7 @@ transport format. The optimisation database proposes the choices, and automatic
 planning compares logical, portable and compact call lifecycles. Runtime
 execution follows the selected plan. The general synthetic profile is a starting
 model; observed usage profiles take precedence.</p>
-<p><a href="./performance.html#checked-wire-readers-and-automatic-boundary-planning">Measured trade-offs</a> · <a href="https://github.com/siliconjungle/ink-lang/blob/fba4c054b030048eb957517bd7b67803d05eb69f/docs/checked-physical-capabilities.md">Physical plan contract</a></p>
+<p><a href="./performance.html#checked-wire-readers-and-automatic-boundary-planning">Measured trade-offs</a> · <a href="https://github.com/siliconjungle/ink-lang/blob/5244c9172da1263fec075cdd0ca5e31722ed9a3e/docs/checked-physical-capabilities.md">Physical plan contract</a></p>
 </div></section>
 <section class="chapter" id="prepare-work-inside-loops" aria-labelledby="title-prepare-work-inside-loops"><h2 id="title-prepare-work-inside-loops">Prepare work inside loops</h2><div class="prose"><p>The current CLI can carry immutable captured inputs through sequential JavaScript
 callbacks. An ordinary helper can build an index or coefficient table once, then
@@ -996,7 +1002,7 @@ the prior emitter do not close the substantial Pretext performance gap.</p>
 benefit depends on reusable work. The retained study has large repeated-index
 wins alongside small-case losses and extra retained memory; neural and text
 controls still expose substantial gaps.
-<a href="https://github.com/siliconjungle/ink-lang/blob/fba4c054b030048eb957517bd7b67803d05eb69f/docs/prepared-loop-callbacks.md">Execution contract and runnable source</a> ·
+<a href="https://github.com/siliconjungle/ink-lang/blob/5244c9172da1263fec075cdd0ca5e31722ed9a3e/docs/prepared-loop-callbacks.md">Execution contract and runnable source</a> ·
 <a href="./performance.html#sequential-callback-preparation">Measured gains and remaining gaps</a>.</p>
 </div></section>
 <section class="chapter" id="prepare-through-optional-and-result-branches" aria-labelledby="title-prepare-through-optional-and-result-branches"><h2 id="title-prepare-through-optional-and-result-branches">Prepare through optional and result branches</h2><div class="prose"><p>The current CLI also carries captured immutable data through <code>Option.fold</code>,
@@ -1023,7 +1029,7 @@ skip optional preparation; it grants no proof or measured profitability. This
 pure-call CLI capability is ahead of the pinned playground. The matched study
 retains both large repeated-work gains and a 3–4% complex-text regression; deeper
 representation and helper optimization remain open.</p>
-<p><a href="https://github.com/siliconjungle/ink-lang/blob/fba4c054b030048eb957517bd7b67803d05eb69f/docs/prepared-sum-callbacks.md">Execution contract and captured-payload example</a> ·
+<p><a href="https://github.com/siliconjungle/ink-lang/blob/5244c9172da1263fec075cdd0ca5e31722ed9a3e/docs/prepared-sum-callbacks.md">Execution contract and captured-payload example</a> ·
 <a href="./performance.html#optional-and-result-callback-preparation">Measurements and validation</a>.</p>
 </div></section>
 <section class="chapter" id="specialize-prepared-computation-structure" aria-labelledby="title-specialize-prepared-computation-structure"><h2 id="title-specialize-prepared-computation-structure">Specialize prepared computation structure</h2><div class="prose"><p>Explicit frozen builds can now follow closed <code>keep</code> values through known
@@ -1039,7 +1045,7 @@ with changing weights. The larger 232-node network now produces a source-checked
 helper proposal, but its complete proof construction still reaches a work limit;
 that full-network specialized executable remains unfinished. This is a
 functionality milestone, with no new performance claim.</p>
-<p><a href="https://github.com/siliconjungle/ink-lang/blob/fba4c054b030048eb957517bd7b67803d05eb69f/docs/frozen-composition.md">Build interface, guarantees and remaining limits</a>.</p>
+<p><a href="https://github.com/siliconjungle/ink-lang/blob/5244c9172da1263fec075cdd0ca5e31722ed9a3e/docs/frozen-composition.md">Build interface, guarantees and remaining limits</a>.</p>
 </div></section>
 <section class="chapter" id="keep-record-fields-local-through-helpers" aria-labelledby="title-keep-record-fields-local-through-helpers"><h2 id="title-keep-record-fields-local-through-helpers">Keep record fields local through helpers</h2><div class="prose"><p>The latest CLI can keep immutable record fields in local variables through
 JavaScript value loops and bounded pure helpers. Conditional results inside an
@@ -1076,7 +1082,7 @@ browser build.</p>
 losses. That record/helper change leaves the neural module byte-identical. The
 later F32 carrier work below improves derivative execution; deeper model
 representation and graph/tape specialization remain open.
-<a href="https://github.com/siliconjungle/ink-lang/blob/fba4c054b030048eb957517bd7b67803d05eb69f/docs/local-record-helpers.md">Execution contract</a> ·
+<a href="https://github.com/siliconjungle/ink-lang/blob/5244c9172da1263fec075cdd0ca5e31722ed9a3e/docs/local-record-helpers.md">Execution contract</a> ·
 <a href="./performance.html#local-record-and-helper-execution">Gains, losses and controls</a>.</p>
 </div></section>
 <section class="chapter" id="normalize-f32-values-once" aria-labelledby="title-normalize-f32-values-once"><h2 id="title-normalize-f32-values-once">Normalize F32 values once</h2><div class="prose"><p>The latest CLI JavaScript emitter tracks values already in Ink&#39;s internal F32
@@ -1089,7 +1095,7 @@ their snapshots.</p>
 matched neural workload, while prediction remains mixed. Binary64 text modules
 are unchanged. The capability is ahead of the pinned playground, and supplies no
 graph rewrite or automatic profitable-selection authority.</p>
-<p><a href="https://github.com/siliconjungle/ink-lang/blob/fba4c054b030048eb957517bd7b67803d05eb69f/docs/normalized-f32-carriers.md">Execution contract</a> ·
+<p><a href="https://github.com/siliconjungle/ink-lang/blob/5244c9172da1263fec075cdd0ca5e31722ed9a3e/docs/normalized-f32-carriers.md">Execution contract</a> ·
 <a href="./performance.html#normalized-f32-neural-execution">Neural results and controls</a>.</p>
 </div></section>
 <section class="chapter" id="compile-bounded-reverse-work-and-reuse-destinations" aria-labelledby="title-compile-bounded-reverse-work-and-reuse-destinations"><h2 id="title-compile-bounded-reverse-work-and-reuse-destinations">Compile bounded reverse work and reuse destinations</h2><div class="prose"><p><code>compiled_reverse_gradient</code> / <code>compiled_reverse_linearize</code> (including explicit
@@ -1099,14 +1105,14 @@ source image. Unsupported dynamic shapes and exhausted optional limits retain th
 owned-tape path. Exact operation order, logical node capacity, repeated reverse
 edges and the authored zero-cotangent policy remain observable. This is trusted AD
 implementation machinery, with no algebraic rewrite or general device-training
-claim. <a href="https://github.com/siliconjungle/ink-lang/blob/fba4c054b030048eb957517bd7b67803d05eb69f/docs/static-reverse-tapes.md">Static reverse contract</a>.</p>
+claim. <a href="https://github.com/siliconjungle/ink-lang/blob/5244c9172da1263fec075cdd0ca5e31722ed9a3e/docs/static-reverse-tapes.md">Static reverse contract</a>.</p>
 <p>JavaScript <code>callPreparedCompiledInto(prepared, changingHandles, destination)</code> also
 combines sealed prepared inputs with caller-owned output storage. It can write an
 eligible terminal scalar list directly; other forms retain their ordinary result
 path. The caller supplies enough disjoint storage. Setter failures can leave
 partial writes, so use bounded codec interfaces for untrusted transport. No mutable
-host input is retained across calls. <a href="https://github.com/siliconjungle/ink-lang/blob/fba4c054b030048eb957517bd7b67803d05eb69f/docs/prepared-destinations.md">Prepared destination API and exact ownership
+host input is retained across calls. <a href="https://github.com/siliconjungle/ink-lang/blob/5244c9172da1263fec075cdd0ca5e31722ed9a3e/docs/prepared-destinations.md">Prepared destination API and exact ownership
 boundaries</a>.</p>
 </div></section></div>
-<footer class="source-link"><a href="%BASE_URL%ink-license.txt">MIT licensed</a><a href="%BASE_URL%third-party-notices.txt">Third-party notices</a><a href="https://github.com/siliconjungle/ink-lang/tree/fba4c054b030048eb957517bd7b67803d05eb69f">CLI fba4c05</a><a href="https://github.com/siliconjungle/ink-lang/tree/ede1da12f4adefbb89ea5c91bc13670745d50027">Playground compiler ede1da1</a><a href="https://github.com/siliconjungle/ink-environment/tree/813867210c78a61d8cc7f6682820067ca6815539">Editor 8138672</a><a href="%BASE_URL%build-info.json">Build versions</a></footer>
+<footer class="source-link"><a href="%BASE_URL%ink-license.txt">MIT licensed</a><a href="%BASE_URL%third-party-notices.txt">Third-party notices</a><a href="https://github.com/siliconjungle/ink-lang/tree/5244c9172da1263fec075cdd0ca5e31722ed9a3e">CLI 5244c91</a><a href="https://github.com/siliconjungle/ink-lang/tree/ede1da12f4adefbb89ea5c91bc13670745d50027">Playground compiler ede1da1</a><a href="https://github.com/siliconjungle/ink-environment/tree/813867210c78a61d8cc7f6682820067ca6815539">Editor 8138672</a><a href="%BASE_URL%development.html">Development status</a><a href="%BASE_URL%build-info.json">Build versions</a></footer>
 </main><div id="copy-status" class="sr-only" aria-live="polite"></div><script type="module" src="/src/main.ts"></script></body></html>
