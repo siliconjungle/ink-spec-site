@@ -26,6 +26,7 @@ learning/rendering loops and complete web/macOS/Windows acceptance remain in sco
 | Application protocol | Generated native/browser fixture hosts; exact fixture state/pixels; explicit JS or Wasm CPU | Complete effects, timing, recovery and actual game/Studio migration |
 | Game CPU policy | Flow, menus, controls and Book/progression; source-owned level selection across all 917 valid selectors; bounded combined simulation/camera transactions | Complete application flow, input/effects, save codecs and integrated game loop |
 | Camera and lens | All 440 retained release-native pose samples and 213 complete frame histories / 378 updates match across reference/native/JS/Wasm, with 165 cross-host restores | Full application/target pixel and performance acceptance; no universal native-libm equivalence |
+| Game presentation data | All ten modes, 1,707 complete cases and 8,554,237 raw words per backend match original native packing on reference/native/JS/Wasm | Supplied camera output; complete application-loop and rendered pixels remain open |
 | Numerical libraries | Eleven Ink functions; 38,788 cases agree across reference/native/JS/Wasm | Native platform differences; no game adoption or universal accuracy proof |
 | Studio rendering | Main splat/contour/palette shaders authored in Ink; selected native/browser comparisons | Full application, resources/lifecycle, game consumption and performance |
 
@@ -204,6 +205,19 @@ The combined source-owned simulation/camera/level scene also passes its complete
 unchanged six-history / 42-frame / 240-call corpus with the canonical camera,
 including 18 failed transactions, twelve speculative level-key changes and
 60 cross-host restores. Its native/reference/JavaScript/Wasm checkpoints agree.
+
+The post-camera presentation packet is now also authored in Ink. It matches the
+original Rust packing block across all ten modes, 40 Book/menu presence
+combinations, all 1,475 retained Book screen states, 39 notices, defeat-source
+casts, reward boundaries and selection-rounding controls. All 1,707 complete
+calls agree across reference/native/JavaScript/Wasm, including 8,554,237 raw
+words per backend, exact packet lengths, errors, events and versions. Nine
+malformed-source inputs check new fallible boundaries separately from the
+original fixed-array ABI. Empty fixture checkpoints agree, with 26 restored
+queries; this does not establish durable application state. The camera image
+is supplied explicitly, so this closes the post-camera data comparison rather
+than integrated game rendering or performance. Receipt:
+`proofs/game-presentation/verified.json` in the local graphics workspace.
 
 The generated compute host rejects required GPU execution for the current
 optional-F32/bit-conversion lens expression and preserves exact CPU fallback.

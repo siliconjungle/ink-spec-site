@@ -9,8 +9,8 @@
     "ink-lang/knowledge": "fc27bdb17412345f655a4037e687e10848bd10f3",
     "ink-lang/lowerings/rust": "e35de58b61a9f32f2e566118e6a337114dd0e7f7",
     "ink-lang/runtime": "a1d0dbb4fab10bf196a4cc534d98c0931c87b38e",
-    "ink-lang": "a335644c6f3dcb27d4daeddf2fde917cdc0d4053",
-    "ink-dungeon": "00bf1d11fa49e67c0ac6a07c8f8a5b5f2f6e30f0",
+    "ink-lang": "e5bcd3e6e8cd4d9ec401a827853723fa3d0397c2",
+    "ink-dungeon": "d809f87552d6d4c66ff06c5c4d1ba2d576c3f72b",
     "ink-studio-ink": "a1d4925eab8bd558e7858c0e972a37d233ab70bb"
   },
   "numerical_cases": 38788,
@@ -54,7 +54,7 @@
     ],
     "browser_evidence": "GPU process exit 139 during composed-512 f8 shader preparation; subsequent popErrorScope instance loss. Internal cause unresolved."
   },
-  "validation_sources": "81f626de382e3b5f665a9c61a0cc93347153ed9d",
+  "validation_sources": "8bdb3e4528afa1b16ac6f518b77c11022fa616aa",
   "combined_scene": {
     "calls": 240,
     "frames": 42,
@@ -63,5 +63,17 @@
     "source_identity": "ea2bf406578e91dd75e1a2038ad579d99b94e1014f2a000426deda85983c6168",
     "scope": "Local default-comfort canonical-camera source, not full application adoption or performance acceptance."
   },
-  "inventory_entries": 7339
+  "inventory_entries": 7339,
+  "presentation_packet": {
+    "source_identity": "e93f75833f6d7492dd2c1e0d9ac7e9ee8b812f588430d1a000dd01d5673ff9c5",
+    "calls": 1707,
+    "original_book_states": 1475,
+    "modes": 10,
+    "mode_options": 40,
+    "notices": 39,
+    "malformed_boundaries": 9,
+    "compared_words_per_backend": 8554237,
+    "restored_calls": 26,
+    "scope": "Local complete post-camera packet comparison on all four CPU implementations. Supplied camera image; no durable application state, GPU execution, application adoption or performance acceptance."
+  }
 }
